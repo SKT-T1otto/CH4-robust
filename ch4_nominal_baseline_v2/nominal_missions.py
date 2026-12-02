@@ -16,6 +16,7 @@ from experiments.ch4_work1_recoverability import records
 from experiments.ch4_work1_recoverability.plant_adapter import WaterParameters
 from experiments.ch4_work1_recoverability.run import check_contract, completion_cost
 from .navigation import install_executor_navigation
+from .search_arrival import assigned_search_arrivals
 
 
 def train_episode(session):
@@ -25,8 +26,9 @@ def train_episode(session):
     scene = session.order.next_scene()
     episode = session.completed_episodes
     start = perf_counter()
-    with NominalRuntime(session.config, scene, session.policy, session.replay, episode_id=episode,
-                        mode="train", explore=True) as runtime:
+    with (NominalRuntime(session.config, scene, session.policy, session.replay, episode_id=episode,
+                         mode="train", explore=True) as runtime,
+          assigned_search_arrivals(runtime.rt.env) as arrivals):
         install_executor_navigation(runtime.rt)
         metrics = EpisodeMetrics(perf_counter() - start)
         while not runtime.terminal:
@@ -42,7 +44,8 @@ def train_episode(session):
                 metrics.update(sample, update, perf_counter() - start)
         result = runtime.finalize()
         result.update(completed=True, terminated=True, truncated=False, eligible_for_task_statistics=True,
-                      episode_id=episode, scenario_id=scene["scenario_id"], diagnostics=metrics.report())
+                      episode_id=episode, scenario_id=scene["scenario_id"], diagnostics=metrics.report(),
+                      search_arrivals=arrivals)
     session.completed_episodes += 1
     session.episodes.append(result)
     session.phase = "boundary"
@@ -60,7 +63,8 @@ def evaluate_one(catalog, group, index, policy):
     protocol = read_json(ROOT/"experiments/ch4_work1_recoverability/protocol.json")
     plant = catalog.config["plant"]
     counts = records.phase_counts()
-    with records.Branch(task_config(catalog.config), scene, index, protocol["task"]["approach_rule"]) as world:
+    with (records.Branch(task_config(catalog.config), scene, index, protocol["task"]["approach_rule"]) as world,
+          assigned_search_arrivals(world.rt.env) as arrivals):
         world.plant.set_parameters(WaterParameters(beta=plant["beta_m_per_s"], drag=plant["drag_multipliers"],
                                                    thrust=plant["horizontal_thrust_multipliers"], law=plant["law"]))
         runtime = world.rt
@@ -85,7 +89,7 @@ def evaluate_one(catalog, group, index, policy):
         task = runtime.env.get_task_state()
         return dict(source=origin.as_dict(), success=bool(outcome["success"]), termination=outcome["termination_reason"],
                     steps=runtime.step, cost=completion_cost(outcome, runtime.step, catalog.config["task"]),
-                    team_return=runtime.env.reward_accounting.team_undiscounted_return,
+                    team_return=runtime.env.reward_accounting.team_undiscounted_return, search_arrivals=arrivals,
                     handoff=bool(task.executor_knows_target and task.handoff_step is not None),
                     search_window=counts[records.SEARCH]["window"] is not None,
                     executor_window=counts[records.EXECUTOR]["window"] is not None)

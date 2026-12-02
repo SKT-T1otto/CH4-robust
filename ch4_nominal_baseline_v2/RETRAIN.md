@@ -2,14 +2,17 @@
 
 本实验从随机初始化训练四艇的单 Critic 残差 MADDPG。训练、D2 对照和冻结评估都安装同一公开导航端点修复，使用相同的原生任务判据。训练只使用已登记训练场景，有 OU 探索。验证全程关闭探索。名义控制使用原学习率、原残差尺度，倍率为 1。
 
+当前训练协议为 `ch4.repaired_nominal_training.v2`。搜索艇每次物理动作前记录本艇已安装分配的最终搜索点。动作开始时艇在 0.9 m 半径外或边界上，结束时进入半径内且新位置可达，该分配的首次抵达获得原有到点奖。接到新分配时若艇已在半径内，本次分配不发到点奖。改路、临时保持和重发同一终点都不会重置领取状态。有效终点从 A 换到 C 后再次分配 A，可以重新计奖。进度奖继续衡量对当前跟踪子点的接近。逐场验证 JSON 和训练边界内的回合记录均含 `search_arrivals`，列出获奖艇号、步数、该艇的分配序号、当步终点和动作前后坐标。
+
+新协议默认写入 `work/ch4/nominal_retrained_v2/`。已有 `nominal_retrained_v1` 使用环境内部搜索点的奖励；新一轮训练应使用新目录和随机初始化。
+
 ## 从头训练与恢复
 
-在运行过第四章实验的 Linux 机器上执行。程序从初始化开始，不需要历史第 16 回合的模型。
+将本次修改同步到运行第四章实验的 Linux 仓库后执行。程序从随机初始化开始。
 
 ```bash
 conda activate AUV
 cd ~/AUV-Thesis/CH4-research
-git pull --ff-only origin main
 python -B -u -m ch4_nominal_baseline_v2.retrain train --execute --until 200
 ```
 
@@ -25,7 +28,7 @@ python -B -u -m ch4_nominal_baseline_v2.retrain train --execute --seeds 2729 --u
 
 ```bash
 python -B -m ch4_nominal_baseline_v2.retrain report --execute --until 200
-cat work/ch4/nominal_retrained_v1/curves.csv
+cat work/ch4/nominal_retrained_v2/curves.csv
 ```
 
 每次完成 32 场验证会更新 `curves.csv`，可以在另一终端读。训练列取最近 20 个完整训练回合的均值，验证列取 32 场的冻结策略均值。两者的回报都是团队未折扣的回合累计奖励。表中还包括碰撞场数、交接数、交接后条件成功率及平均惩罚完成步数。单个训练回合的结果保存在完整边界的 `state.pt` 内。画图可在训练暂停或结束后运行下列命令，使用环境中的 Matplotlib，输出同目录的 `curves.png`。

@@ -23,6 +23,7 @@ from chapter4_interval_robust.nominal_maddpg.train_config import SceneCatalog
 from chapter4_interval_robust.nominal_maddpg.trainer import Trainer
 from .amplitude import publish
 from .nominal_missions import evaluate_one, train_episode
+from .search_arrival import SEARCH_ARRIVAL_REWARD
 from .nominal_selection import (HIGH_TARGET_SEED_FLOOR, INTERVAL, MAX_SWING, MEAN_SUCCESS,
                                 MIN_PER_SEED, SEEDS, admission, score, select)
 
@@ -31,8 +32,10 @@ OUTPUT_ROOT = ROOT / "work/ch4"
 
 
 def study_plan():
-    files = ("retrain.py", "nominal_selection.py", "nominal_missions.py", "navigation.py", "amplitude.py")
-    return dict(schema="ch4.repaired_nominal_training.v1", base=build_identity(),
+    files = ("retrain.py", "nominal_selection.py", "nominal_missions.py", "navigation.py", "amplitude.py",
+             "search_arrival.py")
+    return dict(schema="ch4.repaired_nominal_training.v2", base=build_identity(),
+                search_arrival_reward=SEARCH_ARRIVAL_REWARD,
                 sources={f:file_sha(Path(__file__).with_name(f)) for f in files},
                 seeds=list(SEEDS), primary_seed=SEEDS[0], residual_multiplier=1, validation_interval=INTERVAL,
                 validation_scenes=32, initial_budget=200, extension_limit=500,
@@ -51,7 +54,8 @@ class NominalTrainer(Trainer):
             raise ValueError("Unexpected training profile or seed.")
         plan = study_plan()
         execution = dict(schema=plan["schema"], schedule=load_execution()["schedule"],
-                         validation_interval=INTERVAL, residual_multiplier=1, navigation="current_public_endpoints")
+                         validation_interval=INTERVAL, residual_multiplier=1, navigation="current_public_endpoints",
+                         search_arrival_reward=SEARCH_ARRIVAL_REWARD)
         return execution, dict(**plan["base"], repaired_study=digest(plan), run_seed=run_seed)
 
 
@@ -259,7 +263,7 @@ def main(argv=None):
     parser.add_argument("--execute", action="store_true", help="run the requested mode; otherwise preview")
     parser.add_argument("--until", type=int, default=200, help="total episodes per seed, multiple of 20 up to 500")
     parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS, default=SEEDS)
-    parser.add_argument("--output", type=Path, default=OUTPUT_ROOT/"nominal_retrained_v1")
+    parser.add_argument("--output", type=Path, default=OUTPUT_ROOT/"nominal_retrained_v2")
     parser.add_argument("--plot", action="store_true", help="also render curves.png (requires matplotlib)")
     args = parser.parse_args(argv)
     if not INTERVAL <= args.until <= 500 or args.until % INTERVAL:

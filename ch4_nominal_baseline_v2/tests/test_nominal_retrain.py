@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -68,8 +69,9 @@ class NominalStudyTests(unittest.TestCase):
         policy = FrozenEvaluationPolicy(learner)
         weights = policy.verify_frozen()
         scene = self.catalog.scene("validation",3)
-        with NominalRuntime(self.catalog.config, scene, policy, NominalReplay(400,9100003),
-                            episode_id=3, mode="evaluation", catalog=self.catalog) as runtime:
+        with (NominalRuntime(self.catalog.config, scene, policy, NominalReplay(400,9100003),
+                             episode_id=3, mode="evaluation", catalog=self.catalog) as runtime,
+              missions.assigned_search_arrivals(runtime.rt.env)):
             missions.install_executor_navigation(runtime.rt)
             expected = []
             for _ in range(2):
@@ -81,6 +83,7 @@ class NominalStudyTests(unittest.TestCase):
         class EndPrefix(Exception): pass
         def observe(rt, actor, *, explore):
             self.assertFalse(explore)
+            self.assertIn("_capture_search_arrival_rewards", vars(rt.env.unwrapped))
             result = advance(rt,actor,explore=explore)
             other,pos = expected[len(seen)]
             for k in ("observations","actions","next_observations","action_enabled","rewards"):
@@ -110,6 +113,7 @@ class NominalStudyTests(unittest.TestCase):
             def bounded(rt):
                 self.assertEqual(rt.mode,"train")
                 self.assertTrue(rt.explore)
+                self.assertIn("_capture_search_arrival_rewards", vars(rt.rt.env.unwrapped))
                 self.assertEqual(type(rt.rt.controller.allocator.execution).__name__,"CurrentEndpointExecutionManager")
                 if rt.step==2: raise EndPrefix
                 return original(rt)
@@ -141,8 +145,22 @@ class NominalStudyTests(unittest.TestCase):
                 study.frozen_cohort(self.catalog,"validation",ZeroResidualPolicy(),root/"validation_d2","other")
 
     def test_preview_never_starts_training(self):
-        with contextlib.redirect_stdout(io.StringIO()), patch.object(study,"train_seed",side_effect=AssertionError):
+        with contextlib.redirect_stdout(io.StringIO()) as output, patch.object(study,"train_seed",side_effect=AssertionError):
             study.main(["train","--until","200"])
+        preview = json.loads(output.getvalue())
+        self.assertEqual(Path(preview["output"]).name, "nominal_retrained_v2")
+        self.assertEqual(preview["plan"]["search_arrival_reward"], "assigned_search_endpoint_once_v1")
+
+    def test_old_study_rejected_before_training_or_evaluation(self):
+        with TemporaryDirectory() as tmp, patch.object(study, "OUTPUT_ROOT", Path(tmp)):
+            old = Path(tmp)/"nominal_retrained_v1"
+            old.mkdir()
+            marker = {"schema": "ch4.repaired_nominal_training.v1"}
+            study.publish(old/"study.json", marker)
+            with patch.object(study, "frozen_cohort", side_effect=AssertionError), self.assertRaisesRegex(
+                    ValueError, "Different experiment"):
+                study.main(["train", "--execute", "--output", str(old)])
+            self.assertEqual(read_json(old/"study.json"), marker)
 
     def test_confirmation_freezes_common_weights_before_any_independent_scene(self):
         # Synthetic outcomes exercise the admission CLI workflow; no reserved scene is read.
