@@ -1,0 +1,455 @@
+{
+  "protocol": "ch4.repaired_nominal_training.v4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch": "2.11.0+cu126",
+  "policy": "MADDPG",
+  "source_sha256": {
+    "retrain.py": "5a92294b4edcf389385e40c7a70ea329e1df9761eac5e2f508b5f671b1cb5d6f",
+    "nominal_selection.py": "b8b60e04fc28b63979b4bcc6baadb6219a95a8f6e5eb1c7573d7b86884d1f484",
+    "nominal_missions.py": "7f57a11a926cdbb95b111e8d23fd64fc06dc73244f57649ddbaf1dc89959201c",
+    "navigation.py": "747b5c9a46c0e0f53e4d70d1abd8468b5cf33994fea74ebd9e7f9c7e10402d7b",
+    "amplitude.py": "b5c199147c5c1b8cd9ad0647c84ce917b8d8c8d9c1d33091df8e01d596d69ef2",
+    "search_arrival.py": "3b16ab7dee1d47515b20479498e17c27cd71dd6ba7cac270618c2e55c29b236f",
+    "mission_feedback.py": "95a5b16aea0acac05da9e00cf5f8dcdcc646f16487d8c5ae02bee6c933b22368",
+    "capture.py": "588305d7f2dfc17c78f30d4e7c4548f3a8beca4c3c5bcd80c458a702a3ad0608",
+    "archived_reports.py": "55eb216171d4b6030419b1306ebfd7b3b629201633f6758d33cf004762cdae86"
+  },
+  "matching_v3_file_sha256": {
+    "chapter4_interval_robust/nominal_maddpg/learner.py": "1de1ac3e8cb05f8987b5d6b80e4a7a399f2400daf0ae275dcb709f27ae9ea5a0",
+    "core/algorithms/networks.py": "3faf4ce4de9377fd6d580d78b899d879820b1b06ea4f3f95018f41bb7ffcce2f",
+    "chapter4_interval_robust/nominal_maddpg/policy.py": "59b184dc64290ff91f50c6c58dd9d865d599dc01fd730dfda3509010b0a2bfe2",
+    "core/env/uav_env.py": "3b6bc79ae5d6f8fe2823a4ba3ccd8471d8b207c1e52478749ba5f9e53bda5e37",
+    "core/env/target_motion.py": "5a4459d15035740ca76899065b8e45ac64a99257eee6edf8db2f362dc41d478f",
+    "configs/environment.json": "d5881ea13b6f856e55f06051287761e9eca7c65739e03fb9232f6cadf5c1cb52",
+    "configs/b2.json": "41e46d4d9ae35f7808d3bb82ae859f83117580013f8c2e69d93f4b83203dce48",
+    "configs/ch4/nominal_maddpg.json": "a6c527260f0da998129c3246dc1fd7fbe1d3b449330f80b7064ac5e51148d251"
+  },
+  "nominal_study_sha256": "e8cfb2528c129b7123166c62791a49edc1063bc65300bb569c65f915ad64d1d6",
+  "randomized_study_sha256": "ebf632d9490173252182f06126dc756374c70d068b713dcfb0e29f6cb0ac0845",
+  "capture_outside": [
+    {
+      "step": 1,
+      "distances": [
+        0.4599996948242193,
+        0.49999969482421847,
+        0.5399996948242176
+      ],
+      "reflections": 0,
+      "hold": 1,
+      "observed_hold": 0.20000000298023224,
+      "contact_steps": 1,
+      "full_hold_steps": 1,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 2,
+      "distances": [
+        0.5399996948242176,
+        0.5799996948242168,
+        0.6199996948242159
+      ],
+      "reflections": 0,
+      "hold": 2,
+      "observed_hold": 0.4000000059604645,
+      "contact_steps": 2,
+      "full_hold_steps": 2,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 3,
+      "distances": [
+        0.6199996948242159,
+        0.659999694824215,
+        0.6999996948242142
+      ],
+      "reflections": 0,
+      "hold": 3,
+      "observed_hold": 0.6000000238418579,
+      "contact_steps": 3,
+      "full_hold_steps": 3,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 4,
+      "distances": [
+        0.6999996948242142,
+        0.7399996948242133,
+        0.7799996948242125
+      ],
+      "reflections": 0,
+      "hold": 4,
+      "observed_hold": 0.800000011920929,
+      "contact_steps": 4,
+      "full_hold_steps": 4,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 5,
+      "distances": [
+        0.7799996948242125,
+        0.8199996948242116,
+        0.7799996948242267
+      ],
+      "reflections": 1,
+      "hold": 0,
+      "observed_hold": 0.0,
+      "contact_steps": 5,
+      "full_hold_steps": 4,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 6,
+      "distances": [
+        0.7799996948242267,
+        0.7399996948242276,
+        0.6999996948242284
+      ],
+      "reflections": 0,
+      "hold": 1,
+      "observed_hold": 0.20000000298023224,
+      "contact_steps": 6,
+      "full_hold_steps": 5,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 7,
+      "distances": [
+        0.6999996948242284,
+        0.6599996948242293,
+        0.6199996948242301
+      ],
+      "reflections": 0,
+      "hold": 2,
+      "observed_hold": 0.4000000059604645,
+      "contact_steps": 7,
+      "full_hold_steps": 6,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 8,
+      "distances": [
+        0.6199996948242301,
+        0.579999694824231,
+        0.5399996948242318
+      ],
+      "reflections": 0,
+      "hold": 3,
+      "observed_hold": 0.6000000238418579,
+      "contact_steps": 8,
+      "full_hold_steps": 7,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 9,
+      "distances": [
+        0.5399996948242318,
+        0.4999996948242327,
+        0.45999969482423353
+      ],
+      "reflections": 0,
+      "hold": 4,
+      "observed_hold": 0.800000011920929,
+      "contact_steps": 9,
+      "full_hold_steps": 8,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 10,
+      "distances": [
+        0.45999969482423353,
+        0.4199996948242344,
+        0.37999969482423523
+      ],
+      "reflections": 0,
+      "hold": 5,
+      "observed_hold": 1.0,
+      "contact_steps": 10,
+      "full_hold_steps": 9,
+      "replay_done": true,
+      "terminal": true,
+      "success": true,
+      "completion_award": 500.0
+    }
+  ],
+  "capture_inside": [
+    {
+      "step": 1,
+      "distances": [
+        0.4000002288818365,
+        0.44000022888183565,
+        0.4800002288818348
+      ],
+      "reflections": 0,
+      "hold": 1,
+      "observed_hold": 0.20000000298023224,
+      "contact_steps": 1,
+      "full_hold_steps": 1,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 2,
+      "distances": [
+        0.4800002288818348,
+        0.520000228881834,
+        0.5600002288818331
+      ],
+      "reflections": 0,
+      "hold": 2,
+      "observed_hold": 0.4000000059604645,
+      "contact_steps": 2,
+      "full_hold_steps": 2,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 3,
+      "distances": [
+        0.5600002288818331,
+        0.6000002288818322,
+        0.6400002288818314
+      ],
+      "reflections": 0,
+      "hold": 3,
+      "observed_hold": 0.6000000238418579,
+      "contact_steps": 3,
+      "full_hold_steps": 3,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 4,
+      "distances": [
+        0.6400002288818314,
+        0.6800002288818305,
+        0.7200002288818297
+      ],
+      "reflections": 0,
+      "hold": 4,
+      "observed_hold": 0.800000011920929,
+      "contact_steps": 4,
+      "full_hold_steps": 4,
+      "replay_done": false,
+      "terminal": false,
+      "success": false,
+      "completion_award": 0.0
+    },
+    {
+      "step": 5,
+      "distances": [
+        0.7200002288818297,
+        0.7600002288818288,
+        0.7200002288818439
+      ],
+      "reflections": 1,
+      "hold": 5,
+      "observed_hold": 1.0,
+      "contact_steps": 5,
+      "full_hold_steps": 5,
+      "replay_done": true,
+      "terminal": true,
+      "success": true,
+      "completion_award": 500.0
+    }
+  ],
+  "natural_standby": {
+    "scene": "ch4_nominal_maddpg_validation_6200001",
+    "weights_sha256": "6d9d51b57608f1242590bd48f02e2405ffefcedbbd3b90f1983d4d5da4d4bd42",
+    "steps": [
+      {
+        "step": 16,
+        "old_goal": [
+          7.0,
+          7.0,
+          1.5
+        ],
+        "new_goal": [
+          7.0,
+          7.0,
+          1.5
+        ],
+        "distance_to_next": 0.1224546536877397,
+        "actor_input": 0.0,
+        "replay_input": 0.0,
+        "next_obs": 0.20000000298023224,
+        "replay_next": 0.20000000298023224,
+        "applied_gate": true,
+        "paid": false,
+        "hold_last_step": 1,
+        "rewards_paid": 0,
+        "measured_standby_bonus": 0.0
+      },
+      {
+        "step": 17,
+        "old_goal": [
+          7.0,
+          7.0,
+          1.5
+        ],
+        "new_goal": [
+          7.0,
+          7.0,
+          1.5
+        ],
+        "distance_to_next": 0.08967810488597493,
+        "actor_input": 0.20000000298023224,
+        "replay_input": 0.20000000298023224,
+        "next_obs": 0.4000000059604645,
+        "replay_next": 0.4000000059604645,
+        "applied_gate": true,
+        "paid": false,
+        "hold_last_step": 2,
+        "rewards_paid": 0,
+        "measured_standby_bonus": 0.0
+      },
+      {
+        "step": 18,
+        "old_goal": [
+          7.0,
+          7.0,
+          1.5
+        ],
+        "new_goal": [
+          7.0,
+          7.0,
+          1.5
+        ],
+        "distance_to_next": 0.06281545346335085,
+        "actor_input": 0.4000000059604645,
+        "replay_input": 0.4000000059604645,
+        "next_obs": 0.6000000238418579,
+        "replay_next": 0.6000000238418579,
+        "applied_gate": true,
+        "paid": false,
+        "hold_last_step": 3,
+        "rewards_paid": 0,
+        "measured_standby_bonus": 0.0
+      },
+      {
+        "step": 19,
+        "old_goal": [
+          7.0,
+          7.0,
+          1.5
+        ],
+        "new_goal": [
+          7.0,
+          7.0,
+          1.5
+        ],
+        "distance_to_next": 0.04203085127726416,
+        "actor_input": 0.6000000238418579,
+        "replay_input": 0.6000000238418579,
+        "next_obs": 0.800000011920929,
+        "replay_next": 0.800000011920929,
+        "applied_gate": true,
+        "paid": false,
+        "hold_last_step": 4,
+        "rewards_paid": 0,
+        "measured_standby_bonus": 0.0
+      },
+      {
+        "step": 20,
+        "old_goal": [
+          7.0,
+          7.0,
+          1.5
+        ],
+        "new_goal": [
+          9.0,
+          11.0,
+          3.5
+        ],
+        "distance_to_next": 4.876136797601806,
+        "actor_input": 0.800000011920929,
+        "replay_input": 0.800000011920929,
+        "next_obs": 0.0,
+        "replay_next": 0.0,
+        "applied_gate": true,
+        "paid": true,
+        "hold_last_step": 5,
+        "rewards_paid": 1,
+        "measured_standby_bonus": 1.2000000476837158
+      },
+      {
+        "step": 21,
+        "old_goal": [
+          9.0,
+          11.0,
+          3.5
+        ],
+        "new_goal": [
+          9.0,
+          11.0,
+          3.5
+        ],
+        "distance_to_next": 4.8772487091685175,
+        "actor_input": 0.0,
+        "replay_input": 0.0,
+        "next_obs": 0.0,
+        "replay_next": 0.0,
+        "applied_gate": true,
+        "paid": false,
+        "hold_last_step": 0,
+        "rewards_paid": 1,
+        "measured_standby_bonus": 0.0
+      },
+      {
+        "step": 22,
+        "old_goal": [
+          9.0,
+          11.0,
+          3.5
+        ],
+        "new_goal": [
+          9.0,
+          11.0,
+          3.5
+        ],
+        "distance_to_next": 4.850035442135901,
+        "actor_input": 0.0,
+        "replay_input": 0.0,
+        "next_obs": 0.0,
+        "replay_next": 0.0,
+        "applied_gate": true,
+        "paid": false,
+        "hold_last_step": 0,
+        "rewards_paid": 1,
+        "measured_standby_bonus": 0.0
+      }
+    ]
+  }
+}

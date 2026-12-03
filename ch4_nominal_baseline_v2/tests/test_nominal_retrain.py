@@ -160,7 +160,9 @@ class NominalStudyTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as output, patch.object(study,"train_seed",side_effect=AssertionError):
             study.main(["train","--until","200"])
         preview = json.loads(output.getvalue())
-        self.assertEqual(Path(preview["output"]).name, "nominal_retrained_v3")
+        self.assertEqual(Path(preview["output"]).name, "nominal_retrained_v4")
+        self.assertEqual(preview["plan"]["schema"], "ch4.repaired_nominal_training.v4")
+        self.assertIn("capture.py", preview["plan"]["sources"])
         self.assertEqual(preview["plan"]["learner"], "MADDPG")
         self.assertEqual(preview["plan"]["search_arrival_reward"], "assigned_search_endpoint_once_v1")
 

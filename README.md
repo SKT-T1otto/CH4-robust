@@ -4,7 +4,7 @@
 
 ## 从这里开始
 
-- [MADDPG v3 的 Linux 训练、冻结验证、作图与扰动评估](ch4_nominal_baseline_v2/RETRAIN.md)
+- [MADDPG v4 的 Linux 训练、冻结验证、作图与扰动评估](ch4_nominal_baseline_v2/RETRAIN.md)
 - [第四章入口与快照边界](CH4_START_HERE.md)
 - [A+B v2实现、对照、消融及运行命令](docs/chapter4/implementation_ab_v2_20261113/README.md)
 - [2026-11-15机制验证报告](docs/chapter4/implementation_ab_v2_20261113/VALIDATION.md)
@@ -17,7 +17,7 @@
 |---|---|
 | `core/` | 原四艇环境、动力学、任务判定、地图和公共规划接口 |
 | `chapter3_bser/` | 第四章所需的冻结强化学习/任务运行底座及其父版本实现 |
-| `ch4_nominal_baseline_v2/` | 当前 MADDPG v3 任务反馈、训练调度、报告和验收 |
+| `ch4_nominal_baseline_v2/` | 当前 MADDPG v4 任务反馈、训练调度、报告和验收 |
 | `chapter4_interval_robust/` | 单 Critic MADDPG 学习器及旧 SAC 区间方法 |
 | `configs/`、`checks/` | 原底座与第四章配置、对照/消融、机制检查和夹具 |
 | `cli.py`、`ch4_cli.py`、`tools/`、`scripts/` | 底座和第四章运行、审计与验证入口 |
@@ -43,7 +43,7 @@ python -B ch4_cli.py compare-sac matrix --config configs/ch4/experiment_ab_v2.js
 python -B ch4_cli.py compare-sac verify --execute --config configs/ch4/experiment_ab_v2.json --output work/ch4/manual_verify_n0_001
 ```
 
-SAC 机制检查使用新目录。MADDPG 的可恢复训练默认使用 `work/ch4/nominal_retrained_v3/`。
+SAC 机制检查使用新目录。MADDPG 的可恢复训练默认使用 `work/ch4/nominal_retrained_v4/`。
 
 ## 历史 SAC 对照的研究状态
 

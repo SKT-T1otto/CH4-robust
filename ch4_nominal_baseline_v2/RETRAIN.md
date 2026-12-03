@@ -2,11 +2,11 @@
 
 本实验从随机初始化训练四艇的单 Critic 残差 MADDPG。训练、D2 对照和冻结评估都安装同一公开导航端点修复，使用相同的原生任务判据。训练只使用已登记训练场景，有 OU 探索。验证全程关闭探索。名义控制使用原学习率、原残差尺度，倍率为 1。
 
-当前协议为 `ch4.repaired_nominal_training.v3`。搜索艇每次物理动作前记录已安装分配的有效终点 A。艇从 0.9 m 半径外或边界进入半径内且新位置可达时，该次分配发一次原到点奖。接到分配时已处在圈内不发奖。改路、临时保持和重发同一终点保留原领取状态。A 换至 C 后再回 A 算新分配。观测索引 19（第 20 维）为本艇已获得 A 点到达奖的分配次数除以已实际执行的有效分配次数，初值为零。内部搜索点 B 可继续用于地图记账。训练和冻结逐场记录中的 `search_arrivals` 给出各次得奖的艇号、步数、分配序号和坐标。
+当前协议为 `ch4.repaired_nominal_training.v4`。搜索艇每次物理动作前记录已安装分配的有效终点 A。艇从 0.9 m 半径外或边界进入半径内且新位置可达时，该次分配发一次原到点奖。接到分配时已处在圈内不发奖。改路、临时保持和重发同一终点保留原领取状态。A 换至 C 后再回 A 算新分配。观测索引 19（第 20 维）为本艇已获得 A 点到达奖的分配次数除以已实际执行的有效分配次数，初值为零。内部搜索点 B 可继续用于地图记账。训练和冻结逐场记录中的 `search_arrivals` 给出各次得奖的艇号、步数、分配序号和坐标。
 
-执行艇靠近当前有效的待命终点并保持低速时，按连续物理步累计。换终点、失稳或分配失效重置计数。同一回合的待命奖只领一次，最终捕获另按交接后的目标距离累计。奖励金额与任务成功判据沿用原配置。
+执行艇在旧待命点完成连续五步时领取原待命奖。若地图随后换点，下一次 Actor 输入和回放中的下一观测立即显示新点的待命进度为零（索引 21）。同一回合的待命奖只领一次。交接后，执行艇与目标必须连续五个完整物理步相距不超过 0.8 m。v4 在步首、步末及各次世界边界或障碍反弹时刻检查同步距离，任一时刻出圈都会清零捕获计数。
 
-新名义训练默认写入 `work/ch4/nominal_retrained_v3/`。v1/v2 权重使用旧观测和奖励。v3 从随机初始化开始，可在同一版本、训练域、种子和平台内恢复。
+新名义训练默认写入 `work/ch4/nominal_retrained_v4/`，参数随机化训练写入 `work/ch4/randomized_maddpg_v4/`。v4 从随机初始化开始，同一版本、训练域、种子和平台的检查点可用于恢复。
 
 ## 从头训练与恢复
 
@@ -30,7 +30,7 @@ python -B -u -m ch4_nominal_baseline_v2.retrain train --execute --seeds 2729 --u
 
 ```bash
 python -B -m ch4_nominal_baseline_v2.retrain report --execute --until 200
-cat work/ch4/nominal_retrained_v3/reports/until_0200/curves.csv
+cat work/ch4/nominal_retrained_v4/reports/until_0200/curves.csv
 ```
 
 每次完成 32 场验证会更新研究根目录的全程 `curves.csv`，可以在另一终端读。显式报告写到 `reports/until_XXXX/`，CSV、PNG 与选点使用相同截止回合。训练列取最近 20 个完整训练回合的均值，验证列取 32 场的冻结策略均值。回报是团队未折扣的回合累计奖励。表中还有碰撞数、交接数、交接后成功率及惩罚完成步数。画图用 Matplotlib。
@@ -39,7 +39,7 @@ cat work/ch4/nominal_retrained_v3/reports/until_0200/curves.csv
 python -B -m ch4_nominal_baseline_v2.retrain report --execute --until 200 --plot
 ```
 
-已有 v1/v2 研究可从 `study.json`、逐点收据或已传回的 `curves.csv` 离线导出指定窗口。只有逐点收据参与正式选点。导出到单独目录，源数据可来自 Linux 或 Windows。
+已有 v1、v2、v3 研究可从 `study.json`、逐点收据或已传回的 `curves.csv` 离线导出指定窗口。只有逐点收据参与正式选点。导出到单独目录，源数据可来自 Linux 或 Windows。
 
 ```bash
 python -B ch4_cli.py report --output work/ch4/nominal_retrained_v2 --until 60 --plot --execute

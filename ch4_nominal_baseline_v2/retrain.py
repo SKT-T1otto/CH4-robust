@@ -23,6 +23,7 @@ from chapter4_interval_robust.nominal_maddpg.train_config import SceneCatalog
 from chapter4_interval_robust.nominal_maddpg.trainer import Trainer
 from .amplitude import publish
 from .archived_reports import csv_points, recompute_admission
+from .capture import CAPTURE_HOLD
 from .mission_feedback import SEARCH_PROGRESS, STANDBY_HOLD
 from .nominal_missions import episode_parameters, evaluate_one, parameter_record, train_episode
 from .search_arrival import SEARCH_ARRIVAL_REWARD
@@ -31,7 +32,7 @@ from .nominal_selection import (HIGH_TARGET_SEED_FLOOR, INTERVAL, MAX_SWING, MEA
 
 
 OUTPUT_ROOT = ROOT / "work/ch4"
-SCHEMA = "ch4.repaired_nominal_training.v3"
+SCHEMA = "ch4.repaired_nominal_training.v4"
 TRAINING_DOMAINS = ("nominal", "randomized")
 
 
@@ -39,10 +40,10 @@ def study_plan(training_domain="nominal"):
     if training_domain not in TRAINING_DOMAINS:
         raise ValueError("Unknown MADDPG training domain.")
     files = ("retrain.py", "nominal_selection.py", "nominal_missions.py", "navigation.py", "amplitude.py",
-             "search_arrival.py", "mission_feedback.py", "archived_reports.py")
+             "search_arrival.py", "mission_feedback.py", "capture.py", "archived_reports.py")
     return dict(schema=SCHEMA, base=build_identity(), learner="MADDPG", training_domain=training_domain,
                 search_arrival_reward=SEARCH_ARRIVAL_REWARD, search_progress=SEARCH_PROGRESS,
-                standby_hold=STANDBY_HOLD, development_domain="nominal",
+                standby_hold=STANDBY_HOLD, capture_hold=CAPTURE_HOLD, development_domain="nominal",
                 sources={f:file_sha(Path(__file__).with_name(f)) for f in files},
                 seeds=list(SEEDS), primary_seed=SEEDS[0], residual_multiplier=1, validation_interval=INTERVAL,
                 validation_scenes=32, initial_budget=200, extension_limit=500,
@@ -63,7 +64,8 @@ class NominalTrainer(Trainer):
         execution = dict(schema=plan["schema"], schedule=load_execution()["schedule"],
                          validation_interval=INTERVAL, residual_multiplier=1, navigation="current_public_endpoints",
                          search_arrival_reward=SEARCH_ARRIVAL_REWARD, search_progress=SEARCH_PROGRESS,
-                         standby_hold=STANDBY_HOLD, training_domain=plan["training_domain"], learner="MADDPG")
+                         standby_hold=STANDBY_HOLD, capture_hold=CAPTURE_HOLD,
+                         training_domain=plan["training_domain"], learner="MADDPG")
         return execution, dict(**plan["base"], repaired_study=digest(plan), run_seed=run_seed)
 
 
@@ -336,7 +338,7 @@ def main(argv=None):
         parser.error("--seeds selects distinct training or disturbance evaluation runs")
     if (args.report_dir is not None or args.recompute_admission) and args.mode != "report":
         parser.error("--report-dir and --recompute-admission are available in report mode")
-    name = "nominal_retrained_v3" if args.training_domain == "nominal" else "randomized_maddpg_v3"
+    name = "nominal_retrained_v4" if args.training_domain == "nominal" else "randomized_maddpg_v4"
     root = (args.output or OUTPUT_ROOT/name).expanduser().resolve()
     writable = OUTPUT_ROOT.resolve()
     if args.mode != "report" and (not root.is_relative_to(writable) or root == writable):
@@ -346,7 +348,8 @@ def main(argv=None):
         if not (root/"study.json").is_file():
             parser.error("missing source study.json")
         recorded = read_json(root/"study.json")
-        if recorded.get("schema") not in (SCHEMA, "ch4.repaired_nominal_training.v1", "ch4.repaired_nominal_training.v2"):
+        if recorded.get("schema") not in (SCHEMA, "ch4.repaired_nominal_training.v1",
+                                          "ch4.repaired_nominal_training.v2", "ch4.repaired_nominal_training.v3"):
             parser.error("unrecognized nominal study schema")
         study_sha = digest(recorded)
         archive = recorded["schema"] != SCHEMA or not root.is_relative_to(writable)
@@ -354,7 +357,7 @@ def main(argv=None):
         dest = (args.report_dir or default/f"until_{args.until:04d}").expanduser().resolve()
         if (not dest.is_relative_to(writable) or dest == writable or root.is_relative_to(dest)
                 or (dest.is_relative_to(root) and (archive or not dest.is_relative_to(root/"reports")))):
-            parser.error("use a separate report directory under work/ch4 (or reports/ inside the current v3 study)")
+            parser.error("use a separate report directory under work/ch4 (or reports/ inside the current study)")
         export_window(root, recorded, args.until, args.plot, dest, archive=archive, recalculate=args.recompute_admission)
         return
     plan = study_plan(args.training_domain)

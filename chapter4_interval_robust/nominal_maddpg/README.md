@@ -1,6 +1,6 @@
 # 第四章独立名义 MADDPG
 
-第四章当前主入口是项目根目录的 `ch4_cli.py`。普通训练与参数随机化训练均调用本目录的单 Critic MADDPG。v3 的 A 点进度、待命奖励及冻结评估协议见[当前实验说明](../../ch4_nominal_baseline_v2/RETRAIN.md)。旧 SAC 原型由 `ch4_cli.py compare-sac` 显式选择。
+第四章当前主入口是项目根目录的 `ch4_cli.py`。普通训练与参数随机化训练均调用本目录的单 Critic MADDPG。v4 的 A 点进度、待命奖励及冻结评估协议见[当前实验说明](../../ch4_nominal_baseline_v2/RETRAIN.md)。旧 SAC 原型由 `ch4_cli.py compare-sac` 显式选择。
 
 本目录包含独立名义基线的配置、几何登记、网络构造、第3步只读任务运行器、第4步学习更新和第5步探索采集。网络模块构造四个分布式Actor、四个集中式单Critic及目标网络。训练调度、完整训练状态恢复与任务性能验收按后续步骤实施。
 

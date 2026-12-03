@@ -38,7 +38,13 @@ class ProtocolTests(unittest.TestCase):
                 row = rt.advance()
                 if 16 <= step <= 20:
                     counters.append(int(core.hold_counters[3]))
+                if 16 <= step < 20:
                     self.assertAlmostEqual(row["next_observations"][3][21], counters[-1]/5, places=6)
+                if step == 20:
+                    self.assertEqual(row["next_observations"][3][21], 0.)
+                    self.assertEqual(rt.replay.next_obs_buffs[3][19][21], 0.)
+                if step == 21:
+                    self.assertEqual(row["observations"][3][21], 0.)
                 if core._executor_wait_hold_event:
                     paid.append(step)
                     self.assertGreater(float(core.last_reward_components["reward_progress"][3]), 0.)
@@ -98,7 +104,7 @@ class ProtocolTests(unittest.TestCase):
         preview = json.loads(out.getvalue())
         self.assertEqual(preview["plan"]["learner"], "MADDPG")
         self.assertEqual(preview["plan"]["training_domain"], "randomized")
-        self.assertEqual(Path(preview["output"]).name, "randomized_maddpg_v3")
+        self.assertEqual(Path(preview["output"]).name, "randomized_maddpg_v4")
         with patch("chapter4_interval_robust.cli.main") as old:
             ch4_cli.main(["compare-sac", "matrix"])
             old.assert_called_once_with(["matrix"])
@@ -173,7 +179,7 @@ class ProtocolTests(unittest.TestCase):
         with TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as stdout:
             root, work = Path(tmp)/"linux_copy", Path(tmp)/"work"
             root.mkdir()
-            study.publish(root/"study.json", dict(schema="ch4.repaired_nominal_training.v2"))
+            study.publish(root/"study.json", dict(schema="ch4.repaired_nominal_training.v3"))
             row = dict(validation=dict(success_rate=.5, mean_return=1., collisions=1, handoffs=20,
                                        success_given_handoff=.8, mean_cost=300.),
                        training=dict(success_rate=.5, mean_return=1.))
