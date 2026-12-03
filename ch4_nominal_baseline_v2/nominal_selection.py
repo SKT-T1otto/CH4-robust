@@ -55,16 +55,16 @@ def admission(reference, policies, config):
     rng = np.random.default_rng(config["bootstrap_seed"])
     draws = rng.integers(n, size=(config["bootstrap_draws"], n))
     tail = (1-config["confidence_level"])/2
-    low, high = np.quantile(differences[draws].mean(axis=1), [tail, 1-tail]).tolist()
+    ci_lower, ci_upper = np.quantile(differences[draws].mean(axis=1), [tail, 1-tail]).tolist()
     mean = sum(r["successes"] for r in scores.values()) / (n*len(SEEDS))
     passed = dict(mean_success=mean >= config["mean_seed_success_at_least"],
                   each_seed_success=all(r["success_rate"] >= config["each_seed_success_at_least"] for r in scores.values()),
-                  paired_cost=low > config["d2_paired_cost_improvement_ci_lower_above"],
+                  paired_cost=ci_lower > config["d2_paired_cost_improvement_ci_lower_above"],
                   search_coverage=all(r["search_window_rate"] >= config["each_seed_search_window_rate_at_least"] for r in scores.values()),
                   executor_coverage=all(r["executor_window_rate"] >= config["each_seed_executor_window_rate_at_least"] for r in scores.values()))
     admitted = all(passed.values())
-    high = admitted and mean >= MEAN_SUCCESS and all(r["success_rate"] >= HIGH_TARGET_SEED_FLOOR for r in scores.values())
-    return dict(admitted=admitted, meets_high_success_target=high, checks=passed, by_seed={str(k):v for k,v in scores.items()},
+    high_success = admitted and mean >= MEAN_SUCCESS and all(r["success_rate"] >= HIGH_TARGET_SEED_FLOOR for r in scores.values())
+    return dict(admitted=admitted, meets_high_success_target=high_success, checks=passed, by_seed={str(k):v for k,v in scores.items()},
                 d2=score(reference), mean_seed_success=mean,
-                mean_paired_cost_improvement=float(differences.mean()), paired_cost_ci95=[low,high],
+                mean_paired_cost_improvement=float(differences.mean()), paired_cost_ci95=[ci_lower,ci_upper],
                 independent_physical_scenes=n)

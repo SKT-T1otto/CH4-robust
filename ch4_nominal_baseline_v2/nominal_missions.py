@@ -15,8 +15,23 @@ from chapter4_interval_robust.nominal_maddpg.trainer import rounds_due
 from experiments.ch4_work1_recoverability import records
 from experiments.ch4_work1_recoverability.plant_adapter import WaterParameters
 from experiments.ch4_work1_recoverability.run import check_contract, completion_cost
-from .navigation import install_executor_navigation
-from .search_arrival import assigned_search_arrivals
+from .mission_feedback import mission_feedback
+
+
+def episode_parameters(plant, *, random_key=None):
+    if random_key is None:
+        return WaterParameters(beta=plant["beta_m_per_s"], drag=plant["drag_multipliers"],
+                               thrust=plant["horizontal_thrust_multipliers"], law=plant["law"])
+    bounds = read_json(ROOT/"experiments/ch4_work1_recoverability/protocol.json")["future_physical_design"]
+    rng = np.random.default_rng(np.random.SeedSequence(random_key))
+    return WaterParameters(beta=float(rng.choice(bounds["beta_m_per_s"])),
+                           drag=rng.uniform(*bounds["per_vehicle_drag_range"], size=4),
+                           thrust=rng.uniform(*bounds["per_vehicle_horizontal_thrust_range"], size=4),
+                           law=bounds["primary_law"])
+
+
+def parameter_record(parameters):
+    return dict(beta=parameters.beta, drag=list(parameters.drag), thrust=list(parameters.thrust), law=parameters.law)
 
 
 def train_episode(session):
@@ -25,11 +40,13 @@ def train_episode(session):
     session.phase = "active"
     scene = session.order.next_scene()
     episode = session.completed_episodes
+    random_key = ([47301, session.run_seed, episode] if session.profile == "randomized" else None)
+    parameters = episode_parameters(session.config["plant"], random_key=random_key)
     start = perf_counter()
     with (NominalRuntime(session.config, scene, session.policy, session.replay, episode_id=episode,
                          mode="train", explore=True) as runtime,
-          assigned_search_arrivals(runtime.rt.env) as arrivals):
-        install_executor_navigation(runtime.rt)
+          mission_feedback(runtime.rt) as arrivals):
+        runtime.world.plant.set_parameters(parameters)
         metrics = EpisodeMetrics(perf_counter() - start)
         while not runtime.terminal:
             start = perf_counter()
@@ -45,7 +62,7 @@ def train_episode(session):
         result = runtime.finalize()
         result.update(completed=True, terminated=True, truncated=False, eligible_for_task_statistics=True,
                       episode_id=episode, scenario_id=scene["scenario_id"], diagnostics=metrics.report(),
-                      search_arrivals=arrivals)
+                      search_arrivals=arrivals, water_parameters=parameter_record(parameters))
     session.completed_episodes += 1
     session.episodes.append(result)
     session.phase = "boundary"
@@ -56,20 +73,20 @@ def train_episode(session):
 @torch.no_grad()
 def evaluate_one(catalog, group, index, policy):
     """A frozen mission with explicit group provenance, no training replay and native termination."""
-    if group not in ("validation", "nominal_admission") or not isinstance(policy, (FrozenEvaluationPolicy, ZeroResidualPolicy)):
+    if group not in ("validation", "nominal_admission", "mismatch_development") or not isinstance(policy, (FrozenEvaluationPolicy, ZeroResidualPolicy)):
         raise ValueError("Expected a registered evaluation scene and a frozen policy.")
     scene = catalog.scene(group, index)
     origin = catalog.origin(scene, index, allowed_groups=(group,))
     protocol = read_json(ROOT/"experiments/ch4_work1_recoverability/protocol.json")
-    plant = catalog.config["plant"]
+    # Development perturbations are paired across policies, training methods and seeds.
+    key = [47302, scene["scenario_seed"]] if group == "mismatch_development" else None
+    parameters = episode_parameters(catalog.config["plant"], random_key=key)
     counts = records.phase_counts()
     with (records.Branch(task_config(catalog.config), scene, index, protocol["task"]["approach_rule"]) as world,
-          assigned_search_arrivals(world.rt.env) as arrivals):
-        world.plant.set_parameters(WaterParameters(beta=plant["beta_m_per_s"], drag=plant["drag_multipliers"],
-                                                   thrust=plant["horizontal_thrust_multipliers"], law=plant["law"]))
+          mission_feedback(world.rt) as arrivals):
+        world.plant.set_parameters(parameters)
         runtime = world.rt
         check_contract(runtime, protocol)
-        install_executor_navigation(runtime)
         for _ in range(catalog.config["task"]["max_steps"]):
             before = world.decision()
             for phase, hull in records.count_before(before, counts).items():
@@ -87,7 +104,8 @@ def evaluate_one(catalog, group, index, policy):
             raise RuntimeError("Missing native terminal outcome.")
         outcome = runtime.env.get_episode_result()
         task = runtime.env.get_task_state()
-        return dict(source=origin.as_dict(), success=bool(outcome["success"]), termination=outcome["termination_reason"],
+        return dict(source=origin.as_dict(), water_parameters=parameter_record(parameters),
+                    success=bool(outcome["success"]), termination=outcome["termination_reason"],
                     steps=runtime.step, cost=completion_cost(outcome, runtime.step, catalog.config["task"]),
                     team_return=runtime.env.reward_accounting.team_undiscounted_return, search_arrivals=arrivals,
                     handoff=bool(task.executor_knows_target and task.handoff_step is not None),

@@ -1,9 +1,10 @@
 # CH4-robust：多AUV动力学不确定性下的鲁棒强化学习
 
-这是独立的第四章研究项目，包含完整任务环境、地图/规划、强化学习底座和SIRSA A+B实现，可独立克隆开发。源自正在演化的第三章快照；本仓库不自动同步第三章，也不依赖工作区的其他项目目录。
+第四章的主学习器是四艇残差 MADDPG，每艇有一个确定性 Actor 和一个集中式 Critic。名义训练、动力学参数随机化训练和冻结评估共用任务环境、地图、动作权限与奖励。仓库另保留早期 SIRSA A+B 的多智能体 SAC 对照原型。
 
 ## 从这里开始
 
+- [MADDPG v3 的 Linux 训练、冻结验证、作图与扰动评估](ch4_nominal_baseline_v2/RETRAIN.md)
 - [第四章入口与快照边界](CH4_START_HERE.md)
 - [A+B v2实现、对照、消融及运行命令](docs/chapter4/implementation_ab_v2_20261113/README.md)
 - [2026-11-15机制验证报告](docs/chapter4/implementation_ab_v2_20261113/VALIDATION.md)
@@ -16,7 +17,8 @@
 |---|---|
 | `core/` | 原四艇环境、动力学、任务判定、地图和公共规划接口 |
 | `chapter3_bser/` | 第四章所需的冻结强化学习/任务运行底座及其父版本实现 |
-| `chapter4_interval_robust/` | 独立SAC、v1区间方法、v2结构化集合A与时序一致辨识B |
+| `ch4_nominal_baseline_v2/` | 当前 MADDPG v3 任务反馈、训练调度、报告和验收 |
+| `chapter4_interval_robust/` | 单 Critic MADDPG 学习器及旧 SAC 区间方法 |
 | `configs/`、`checks/` | 原底座与第四章配置、对照/消融、机制检查和夹具 |
 | `cli.py`、`ch4_cli.py`、`tools/`、`scripts/` | 底座和第四章运行、审计与验证入口 |
 | `provenance/`、`_snapshot/`、`verification/` | 不可变父版本映射、来源演化和验证器依赖的证据 |
@@ -29,21 +31,21 @@
 ```text
 git clone https://github.com/SKT-T1otto/CH4-robust.git
 cd CH4-robust
-python -B ch4_cli.py source-verify --execute --config configs/ch4/experiment_ab_v2.json
-python -B ch4_cli.py matrix --config configs/ch4/experiment_ab_v2.json
-python -B ch4_cli.py train --config configs/ch4/experiment_ab_v2.json --method ab_full --output work/ch4/manual_full_001
+python -B ch4_cli.py train --until 60 --seeds 2729
+python -B -u ch4_cli.py train --until 60 --seeds 2729 --execute
+python -B ch4_cli.py report --until 60 --plot --execute
 ```
 
-最后一条仅显示计划。各执行命令必须显式加`--execute`；机制练习再加`--mechanism`。正式研究训练须先取得当前源码、当前平台的原生验证收据。Linux可使用`python3`，完整命令见v2实现说明。
+第一条预览 MADDPG 计划，第二条从随机初始化训练或从同一协议的回合边界继续，第三条导出指定区间的曲线。SAC 使用单独的对照子命令，已有历史说明中的 `ch4_cli.py` 命令需在脚本名后加 `compare-sac`。
 
 ```text
-python -B ch4_cli.py verify --execute --config configs/ch4/experiment_ab_v2.json --output work/ch4/manual_verify_n0_001
-python -B ch4_cli.py verify --execute --config configs/ch4/experiment_ab_v2_n1.json --output work/ch4/manual_verify_n1_001
+python -B ch4_cli.py compare-sac matrix --config configs/ch4/experiment_ab_v2.json
+python -B ch4_cli.py compare-sac verify --execute --config configs/ch4/experiment_ab_v2.json --output work/ch4/manual_verify_n0_001
 ```
 
-每个输出目录必须不存在。`work/`、缓存和检查点不随源码上传；克隆后应重新验证，旧Windows收据不能代替Linux验收。
+SAC 机制检查使用新目录。MADDPG 的可恢复训练默认使用 `work/ch4/nominal_retrained_v3/`。
 
-## 当前研究状态
+## 历史 SAC 对照的研究状态
 
 v2采用21D联合参数、165D合法历史输入、33D带候选执行器记忆的Critic上下文。A+B、共享×时序四格和Width/C/Memory消融已实现；N0/N1各20项机制检查、v1的22项回归检查及受限端到端恢复练习通过。
 

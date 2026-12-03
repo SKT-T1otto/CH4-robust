@@ -1,4 +1,4 @@
-"""Train, compare and independently confirm a nominal MADDPG on repaired navigation."""
+"""Train and evaluate Chapter 4 MADDPG with nominal or randomized dynamics."""
 import argparse
 from contextlib import contextmanager
 import csv
@@ -22,20 +22,27 @@ from chapter4_interval_robust.nominal_maddpg.policy import FrozenEvaluationPolic
 from chapter4_interval_robust.nominal_maddpg.train_config import SceneCatalog
 from chapter4_interval_robust.nominal_maddpg.trainer import Trainer
 from .amplitude import publish
-from .nominal_missions import evaluate_one, train_episode
+from .archived_reports import csv_points, recompute_admission
+from .mission_feedback import SEARCH_PROGRESS, STANDBY_HOLD
+from .nominal_missions import episode_parameters, evaluate_one, parameter_record, train_episode
 from .search_arrival import SEARCH_ARRIVAL_REWARD
 from .nominal_selection import (HIGH_TARGET_SEED_FLOOR, INTERVAL, MAX_SWING, MEAN_SUCCESS,
                                 MIN_PER_SEED, SEEDS, admission, score, select)
 
 
 OUTPUT_ROOT = ROOT / "work/ch4"
+SCHEMA = "ch4.repaired_nominal_training.v3"
+TRAINING_DOMAINS = ("nominal", "randomized")
 
 
-def study_plan():
+def study_plan(training_domain="nominal"):
+    if training_domain not in TRAINING_DOMAINS:
+        raise ValueError("Unknown MADDPG training domain.")
     files = ("retrain.py", "nominal_selection.py", "nominal_missions.py", "navigation.py", "amplitude.py",
-             "search_arrival.py")
-    return dict(schema="ch4.repaired_nominal_training.v2", base=build_identity(),
-                search_arrival_reward=SEARCH_ARRIVAL_REWARD,
+             "search_arrival.py", "mission_feedback.py", "archived_reports.py")
+    return dict(schema=SCHEMA, base=build_identity(), learner="MADDPG", training_domain=training_domain,
+                search_arrival_reward=SEARCH_ARRIVAL_REWARD, search_progress=SEARCH_PROGRESS,
+                standby_hold=STANDBY_HOLD, development_domain="nominal",
                 sources={f:file_sha(Path(__file__).with_name(f)) for f in files},
                 seeds=list(SEEDS), primary_seed=SEEDS[0], residual_multiplier=1, validation_interval=INTERVAL,
                 validation_scenes=32, initial_budget=200, extension_limit=500,
@@ -50,12 +57,13 @@ class NominalTrainer(Trainer):
 
     @staticmethod
     def settings(run_seed, profile):
-        if run_seed not in SEEDS or profile is not None:
+        if run_seed not in SEEDS:
             raise ValueError("Unexpected training profile or seed.")
-        plan = study_plan()
+        plan = study_plan(profile if profile is not None else "nominal")
         execution = dict(schema=plan["schema"], schedule=load_execution()["schedule"],
                          validation_interval=INTERVAL, residual_multiplier=1, navigation="current_public_endpoints",
-                         search_arrival_reward=SEARCH_ARRIVAL_REWARD)
+                         search_arrival_reward=SEARCH_ARRIVAL_REWARD, search_progress=SEARCH_PROGRESS,
+                         standby_hold=STANDBY_HOLD, training_domain=plan["training_domain"], learner="MADDPG")
         return execution, dict(**plan["base"], repaired_study=digest(plan), run_seed=run_seed)
 
 
@@ -79,9 +87,10 @@ def writer_lock(folder):
 
 def frozen_cohort(catalog, group, policy, folder, study_sha):
     folder.mkdir(exist_ok=True, parents=True)
+    if group not in ("validation", "nominal_admission", "mismatch_development"):
+        raise ValueError("Unexpected frozen evaluation group.")
     n = len(catalog.registry["groups"][group])
-    expected = 32 if group == "validation" else catalog.config["admission"]["scenes"]
-    if n != expected or group not in ("validation", "nominal_admission"):
+    if n != catalog.config["scene_groups"][group]["count"]:
         raise ValueError("Unexpected frozen evaluation group.")
     weights = policy.verify_frozen() if isinstance(policy, FrozenEvaluationPolicy) else "D2"
     key = dict(study_sha256=study_sha, group=group, episodes=n, weights=weights)
@@ -98,9 +107,14 @@ def frozen_cohort(catalog, group, policy, folder, study_sha):
                 print(f"  {folder.name} {i+1}/{n}", flush=True)
         receipt = read_json(path)
         row = receipt["row"]
-        expected_source = catalog.origin(catalog.scene(group, i), i, allowed_groups=(group,)).as_dict()
+        scene = catalog.scene(group, i)
+        expected_source = catalog.origin(scene, i, allowed_groups=(group,)).as_dict()
         if receipt["key"] != digest(key) or receipt["sha256"] != digest(row) or row["source"] != expected_source:
             raise ValueError(f"Damaged or unpaired scene receipt at {path}")
+        if group == "mismatch_development":
+            expected_plant = episode_parameters(catalog.config["plant"], random_key=[47302, scene["scenario_seed"]])
+            if row["water_parameters"] != parameter_record(expected_plant):
+                raise ValueError(f"Unpaired disturbance parameters at {path}")
         rows.append(row)
     if isinstance(policy, FrozenEvaluationPolicy) and policy.verify_frozen() != weights:
         raise ValueError("Evaluation weights changed.")
@@ -127,15 +141,15 @@ def seal_curve(root, directory, session, study_sha):
           f"collisions {stats['collisions']}, mean return {stats['mean_return']:.3f}", flush=True)
 
 
-def train_seed(root, catalog, seed, until, study_sha):
+def train_seed(root, catalog, seed, until, study_sha, training_domain="nominal"):
     directory = root/f"seed_{seed}"
     boundary = latest_boundary(directory)
     completed = int(boundary.name) if boundary else 0
     if completed >= until and (directory/f"points/ep_{until:04d}.json").is_file():
         return
     output = attempt(directory)
-    session = (NominalTrainer.resume(boundary, output, run_seed=seed, catalog=catalog) if boundary
-               else NominalTrainer(seed, output, catalog=catalog))
+    session = (NominalTrainer.resume(boundary, output, run_seed=seed, catalog=catalog, profile=training_domain)
+               if boundary else NominalTrainer(seed, output, catalog=catalog, profile=training_domain))
     if not boundary:
         session.commit_boundary()
     elif completed and not (directory/f"points/ep_{completed:04d}.json").is_file():
@@ -167,7 +181,9 @@ def read_points(root, study_sha, until):
     return points
 
 
-def write_curves(root, points, plot):
+def write_curves(root, points, plot, *, destination=None):
+    destination = root if destination is None else destination
+    destination.mkdir(parents=True, exist_ok=True)
     buffer = io.StringIO()
     writer = csv.writer(buffer)
     writer.writerow(["seed","episode","train_success_last20","train_return_last20","validation_success",
@@ -176,7 +192,7 @@ def write_curves(root, points, plot):
         v, t = p["validation"], p["training"]
         writer.writerow([seed, ep, t["success_rate"], t["mean_return"], v["success_rate"], v["mean_return"],
                          v["collisions"], v["handoffs"], v["success_given_handoff"], v["mean_cost"]])
-    table = root/"curves.csv"
+    table = destination/"curves.csv"
     tmp = table.with_suffix(f".{uuid.uuid4().hex}.tmp")
     tmp.write_bytes(buffer.getvalue().encode("utf-8"))
     tmp.replace(table)
@@ -204,14 +220,18 @@ def write_curves(root, points, plot):
         axes[0,1].legend()
     for ax in axes[1]: ax.set_xlabel("Training episode")
     axes[0,0].legend()
-    fig.savefig(root/"curves.png", dpi=150)
-    plt.close(fig)
+    image = destination/"curves.png"
+    temporary = image.with_suffix(f".{uuid.uuid4().hex}.tmp")
+    try:
+        fig.savefig(temporary, format="png", dpi=150)
+        temporary.replace(image)
+    finally:
+        temporary.unlink(missing_ok=True)
+        plt.close(fig)
 
 
-def report(root, study_sha, until, plot=False):
+def report(root, study_sha, until, plot=False, *, destination=None, archive=False):
     points = read_points(root, study_sha, until)
-    if plot:
-        write_curves(root, read_points(root, study_sha, 500), plot=True)
     d2_path = root/"validation_d2/summary.json"
     candidate = None
     if d2_path.exists():
@@ -219,32 +239,40 @@ def report(root, study_sha, until, plot=False):
         if ref["key"] != dict(study_sha256=study_sha, group="validation", episodes=32, weights="D2"):
             raise ValueError("Incompatible D2 reference.")
         candidate = select({k:p["validation"] for k,p in points.items()}, ref["metrics"], until)
+    num_sealed = len(points)
+    if archive:
+        points = csv_points(root, until, points)
+    if plot or destination is not None:
+        write_curves(root, points, plot, destination=destination)
+    directory = root if destination is None else destination
     print(json.dumps(dict(validations_by_seed={s:sum(k[0]==s for k in points) for s in SEEDS},
-                          development_candidate=candidate, curves=str(root/"curves.csv"))))
+                          development_candidate=candidate, sealed_points=num_sealed, csv_only_points=len(points)-num_sealed,
+                          curves=str(directory/"curves.csv"))))
     return points, candidate
 
 
-def confirm(root, catalog, study_sha, until):
+def frozen_policy(root, point, seed, catalog, training_domain):
+    boundary = root/point["checkpoint"]
+    if file_sha(boundary/"committed.json") != point["marker_sha256"]:
+        raise ValueError("Selected checkpoint marker changed.")
+    state = read_boundary(boundary, NominalTrainer.settings(seed, training_domain)[1])
+    if state["completed_episodes"] != point["episode"] or state["run_seed"] != seed:
+        raise ValueError("Selected checkpoint does not match its training run.")
+    learner = SingleCriticLearner(catalog.config, 0)
+    learner.networks.load_state_dict(state["learner"]["networks"], strict=True)
+    policy = FrozenEvaluationPolicy(learner)
+    if policy.verify_frozen() != point["weights_sha256"]:
+        raise ValueError("Selected weights differ from development validation.")
+    return policy
+
+
+def confirm(root, catalog, study_sha, until, training_domain="nominal"):
     points, candidate = report(root, study_sha, until)
     if candidate is None or any((s,e) not in points for s in SEEDS for e in range(INTERVAL,until+1,INTERVAL)):
         raise ValueError("All three development runs must reach this budget and have a qualifying common window.")
     ep = candidate["episode"]
     selected = {str(s):points[s,ep] for s in SEEDS}
-    policies = {}
-    for s in SEEDS:
-        p = selected[str(s)]
-        boundary = root/p["checkpoint"]
-        if file_sha(boundary/"committed.json") != p["marker_sha256"]:
-            raise ValueError("Selected checkpoint marker changed.")
-        state = read_boundary(boundary, NominalTrainer.settings(s,None)[1])
-        if state["completed_episodes"] != ep or state["run_seed"] != s:
-            raise ValueError("Selected checkpoint does not match its training run.")
-        learner = SingleCriticLearner(catalog.config, 0)
-        learner.networks.load_state_dict(state["learner"]["networks"], strict=True)
-        del state
-        policies[s] = FrozenEvaluationPolicy(learner)
-        if policies[s].verify_frozen() != p["weights_sha256"]:
-            raise ValueError("Selected weights differ from development validation.")
+    policies = {s:frozen_policy(root, selected[str(s)], s, catalog, training_domain) for s in SEEDS}
     folder = root/"admission"
     folder.mkdir(exist_ok=True)
     publish(folder/"selection.json", dict(study_sha256=study_sha, until=until, epoch=ep,
@@ -257,50 +285,110 @@ def confirm(root, catalog, study_sha, until):
     print(json.dumps(result, indent=2))
 
 
+def evaluate_checkpoint(root, catalog, study_sha, episode, seeds, training_domain, *, disturbed):
+    points = read_points(root, study_sha, episode)
+    if any((s, episode) not in points for s in seeds):
+        raise ValueError("Each requested seed needs a sealed validation point at --until.")
+    group = "mismatch_development" if disturbed else "validation"
+    folder = root/group
+    d2_dir = folder/"D2" if disturbed else root/"validation_d2"
+    baseline, _, _ = frozen_cohort(catalog, group, ZeroResidualPolicy(), d2_dir, study_sha)
+    metrics = {}
+    for seed in seeds:
+        policy = frozen_policy(root, points[seed,episode], seed, catalog, training_domain)
+        directory = folder/f"ep_{episode:04d}/seed_{seed}" if disturbed else root/f"seed_{seed}/validation/ep_{episode:04d}"
+        metrics[seed], _, _ = frozen_cohort(catalog, group, policy, directory, study_sha)
+    print(json.dumps(dict(learner="MADDPG", group=group, episode=episode, D2=baseline, by_seed=metrics)))
+
+
+def export_window(root, plan, until, plot, dest, *, archive=False, recalculate=False):
+    marker = dest/"window.json"
+    if dest.exists() and not marker.exists() and any(p.name != "study.lock" for p in dest.iterdir()):
+        raise ValueError("Use an empty report directory or a previous export of this window.")
+    study_sha = digest(plan)
+    with writer_lock(dest):
+        publish(marker, dict(study_sha256=study_sha, until=until))
+        if recalculate:
+            result = recompute_admission(root, plan, SceneCatalog())
+            publish(dest/"admission_recomputed.json", result)
+            print(json.dumps(dict(paired_cost_ci95=result["paired_cost_ci95"], output=str(dest/"admission_recomputed.json"))))
+        report(root, study_sha, until, plot or (dest/"curves.png").is_file(), destination=dest, archive=archive)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("train","report","admit"))
+    parser.add_argument("mode", choices=("train","evaluate","report","admit","stress"),
+                        help="train MADDPG, evaluate a checkpoint, report curves, confirm admission, or evaluate disturbances")
     parser.add_argument("--execute", action="store_true", help="run the requested mode; otherwise preview")
     parser.add_argument("--until", type=int, default=200, help="total episodes per seed, multiple of 20 up to 500")
     parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS, default=SEEDS)
-    parser.add_argument("--output", type=Path, default=OUTPUT_ROOT/"nominal_retrained_v2")
+    parser.add_argument("--training-domain", choices=TRAINING_DOMAINS, default="nominal",
+                        help="fixed nominal dynamics or episode-wise randomized current, drag and thrust")
+    parser.add_argument("--output", type=Path, help="study directory (a read-only source in report mode)")
+    parser.add_argument("--report-dir", type=Path, help="export the requested window to this directory under work/ch4")
+    parser.add_argument("--recompute-admission", action="store_true",
+                        help="recompute a completed admission from its sealed scene receipts in report mode")
     parser.add_argument("--plot", action="store_true", help="also render curves.png (requires matplotlib)")
     args = parser.parse_args(argv)
     if not INTERVAL <= args.until <= 500 or args.until % INTERVAL:
         parser.error("--until must be a multiple of 20 between 20 and 500")
-    if len(set(args.seeds)) != len(args.seeds) or (args.mode != "train" and tuple(args.seeds) != SEEDS):
-        parser.error("--seeds selects distinct training runs only")
-    root = args.output.expanduser().resolve()
-    if not root.is_relative_to(OUTPUT_ROOT.resolve()) or root == OUTPUT_ROOT.resolve():
+    if len(set(args.seeds)) != len(args.seeds) or (args.mode not in ("train", "evaluate", "stress") and tuple(args.seeds) != SEEDS):
+        parser.error("--seeds selects distinct training or disturbance evaluation runs")
+    if (args.report_dir is not None or args.recompute_admission) and args.mode != "report":
+        parser.error("--report-dir and --recompute-admission are available in report mode")
+    name = "nominal_retrained_v3" if args.training_domain == "nominal" else "randomized_maddpg_v3"
+    root = (args.output or OUTPUT_ROOT/name).expanduser().resolve()
+    writable = OUTPUT_ROOT.resolve()
+    if args.mode != "report" and (not root.is_relative_to(writable) or root == writable):
         parser.error("use a study folder below project work/ch4")
     torch.set_num_threads(1)
-    plan = study_plan()
+    if args.mode == "report" and args.execute:
+        if not (root/"study.json").is_file():
+            parser.error("missing source study.json")
+        recorded = read_json(root/"study.json")
+        if recorded.get("schema") not in (SCHEMA, "ch4.repaired_nominal_training.v1", "ch4.repaired_nominal_training.v2"):
+            parser.error("unrecognized nominal study schema")
+        study_sha = digest(recorded)
+        archive = recorded["schema"] != SCHEMA or not root.is_relative_to(writable)
+        default = (writable/"reports"/f"{root.name}-{study_sha[:12]}" if archive else root/"reports")
+        dest = (args.report_dir or default/f"until_{args.until:04d}").expanduser().resolve()
+        if (not dest.is_relative_to(writable) or dest == writable or root.is_relative_to(dest)
+                or (dest.is_relative_to(root) and (archive or not dest.is_relative_to(root/"reports")))):
+            parser.error("use a separate report directory under work/ch4 (or reports/ inside the current v3 study)")
+        export_window(root, recorded, args.until, args.plot, dest, archive=archive, recalculate=args.recompute_admission)
+        return
+    plan = study_plan(args.training_domain)
     study_sha = digest(plan)
     if not args.execute:
         print(json.dumps(dict(mode=args.mode, until=args.until, seeds=args.seeds, output=str(root), plan=plan), indent=2))
         return
-    if args.mode != "train" and not (root/"study.json").is_file():
+    marker = root/"study.json"
+    if marker.is_file() and read_json(marker) != plan:
+        raise ValueError(f"Different experiment already exists at {root}")
+    if args.mode != "train" and not marker.is_file():
         parser.error("study not found; train in this output directory first")
-    if args.mode == "report" and not args.plot:
-        if read_json(root/"study.json") != plan:
-            parser.error("study identity differs")
-        report(root, study_sha, args.until)
-        return
+    if root.exists() and not marker.exists() and any(p.name != "study.lock" for p in root.iterdir()):
+        parser.error("use a fresh directory or a registered MADDPG study")
     with writer_lock(root):
-        publish(root/"study.json", plan)
-        if args.mode == "report":
-            report(root, study_sha, args.until, args.plot)
-            return
+        publish(marker, plan)
         catalog = SceneCatalog()
         if args.mode == "admit":
-            confirm(root, catalog, study_sha, args.until)
+            confirm(root, catalog, study_sha, args.until, args.training_domain)
+            return
+        if args.mode in ("evaluate", "stress"):
+            evaluate_checkpoint(root, catalog, study_sha, args.until, args.seeds, args.training_domain,
+                                disturbed=args.mode == "stress")
             return
         if (root/"admission/selection.json").exists():
             parser.error("this study has already frozen its independent admission selection")
         frozen_cohort(catalog, "validation", ZeroResidualPolicy(), root/"validation_d2", study_sha)
         for seed in args.seeds:
-            train_seed(root, catalog, seed, args.until, study_sha)
-            report(root, study_sha, args.until, args.plot)
+            train_seed(root, catalog, seed, args.until, study_sha, args.training_domain)
+            if args.plot:
+                dest = root/"reports"/f"until_{args.until:04d}"
+                export_window(root, plan, args.until, True, dest)
+            else:
+                report(root, study_sha, args.until)
 
 
 if __name__ == "__main__":

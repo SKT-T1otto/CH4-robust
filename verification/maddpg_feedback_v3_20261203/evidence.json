@@ -1,0 +1,85 @@
+{
+  "schema": "ch4.repaired_nominal_training.v3",
+  "source": "ce50847177cffac2f3b7765d6d0bdf0a9715b1e595600bbc16ec4d62436ec907",
+  "windows_study_hashes": {
+    "nominal": "934e3921885b4de097faf1f1d22910e5c80814b160d1b58598f33402d0b50df6",
+    "randomized": "d04631113c278868d444ac02a7c0823a2561adc0a9fb0f0dd848ba2d9574a728"
+  },
+  "standby_scene_001": [
+    {
+      "step": 16,
+      "distance_m": 0.12330963462591171,
+      "speed_m_s": 0.1971917301416397,
+      "wait_steps": 1,
+      "event": false,
+      "wait_bonus_raw_if_awarded": 0.0
+    },
+    {
+      "step": 17,
+      "distance_m": 0.09064992517232895,
+      "speed_m_s": 0.16807393729686737,
+      "wait_steps": 2,
+      "event": false,
+      "wait_bonus_raw_if_awarded": 0.0
+    },
+    {
+      "step": 18,
+      "distance_m": 0.06395813822746277,
+      "speed_m_s": 0.14160855114459991,
+      "wait_steps": 3,
+      "event": false,
+      "wait_bonus_raw_if_awarded": 0.0
+    },
+    {
+      "step": 19,
+      "distance_m": 0.04342500865459442,
+      "speed_m_s": 0.11786584556102753,
+      "wait_steps": 4,
+      "event": false,
+      "wait_bonus_raw_if_awarded": 0.0
+    },
+    {
+      "step": 20,
+      "distance_m": 0.030205970630049706,
+      "speed_m_s": 0.09682286530733109,
+      "wait_steps": 5,
+      "event": true,
+      "wait_bonus_raw_if_awarded": 1.2
+    }
+  ],
+  "search_scene_001": {
+    "step": 24,
+    "boat": 2,
+    "A": [
+      13.0,
+      13.0,
+      6.5
+    ],
+    "B": [
+      3.0,
+      5.0,
+      2.5
+    ],
+    "position": [
+      2.9811694622039795,
+      5.77208137512207,
+      2.045609712600708
+    ],
+    "native_B_event": true,
+    "arrived_A": false,
+    "obs_before": 0.0,
+    "obs_after": 0.0,
+    "replay_next": 0.0
+  },
+  "synthetic_paired_CI95": [
+    10.0,
+    10.0
+  ],
+  "ci_unit": "saved steps per scene, policy compared with D2",
+  "meets_high_success_target": true,
+  "protected_manifest_files_matched": {
+    "CH3": 369,
+    "CH4": 103,
+    "CH5": 318
+  }
+}

@@ -11,6 +11,7 @@ from chapter4_interval_robust.nominal_maddpg.replay import NominalReplay
 from chapter4_interval_robust.nominal_maddpg.runtime import NominalRuntime
 from chapter4_interval_robust.nominal_maddpg.train_config import SceneCatalog
 from ch4_nominal_baseline_v2.navigation import install_executor_navigation
+from ch4_nominal_baseline_v2.mission_feedback import mission_feedback
 from ch4_nominal_baseline_v2.search_arrival import SearchArrival, assigned_search_arrivals
 
 
@@ -102,7 +103,7 @@ class NativeRewardTests(unittest.TestCase):
         torch.set_num_threads(1)
         cls.catalog = SceneCatalog()
 
-    def one_step(self, corrected):
+    def one_step(self, corrected, *, current_protocol=False):
         # Same registered physical scene in both runs. Only the test fixture's goals are staged:
         # boat 0 enters A only, boat 1 enters B only, boat 2 reaches neither.
         index = 20
@@ -123,7 +124,8 @@ class NativeRewardTests(unittest.TestCase):
             rt.env.install_guidance(rt.guidance)
             rt.observations = rt.env.refresh_observation_after_guidance()
             core._search_waypoints[1].copy_(core._agent_pos[1])
-            with assigned_search_arrivals(rt.env) if corrected else nullcontext([]) as events:
+            feedback = mission_feedback(rt) if current_protocol else assigned_search_arrivals(rt.env)
+            with feedback if corrected else nullcontext([]) as events:
                 row = runtime.advance()
             np.testing.assert_array_equal([buf[0].item() for buf in replay.rew_buffs], row["rewards"])
             self.assertEqual(runtime.undiscounted_return, row["team_reward"])
@@ -131,6 +133,12 @@ class NativeRewardTests(unittest.TestCase):
             self.assertTrue(core.just_reached_waypoint[1])  # B still advances its native map bookkeeping
             self.assertTrue(np.linalg.norm(core._agent_pos[0].numpy() - goal) < core.search_arrive_eps)
             return row, core.last_reward_components["reward_coverage"].clone(), events, core._agent_pos.clone()
+
+    def test_current_observation_credits_only_the_boat_that_physically_reaches_A(self):
+        row, _, events, _ = self.one_step(True, current_protocol=True)
+        self.assertEqual([(e["agent"], e["assignment"]) for e in events], [(0, 1)])
+        self.assertEqual([o[19] for o in row["observations"][:3]], [0., 0., 0.])
+        self.assertEqual([o[19] for o in row["next_observations"][:3]], [1., 0., 0.])
 
     def test_real_physics_swaps_only_the_arrival_award_and_replay_receives_it(self):
         old, old_coverage, _, old_positions = self.one_step(False)

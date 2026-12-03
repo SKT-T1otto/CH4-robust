@@ -2,9 +2,11 @@
 
 本实验从随机初始化训练四艇的单 Critic 残差 MADDPG。训练、D2 对照和冻结评估都安装同一公开导航端点修复，使用相同的原生任务判据。训练只使用已登记训练场景，有 OU 探索。验证全程关闭探索。名义控制使用原学习率、原残差尺度，倍率为 1。
 
-当前训练协议为 `ch4.repaired_nominal_training.v2`。搜索艇每次物理动作前记录本艇已安装分配的最终搜索点。动作开始时艇在 0.9 m 半径外或边界上，结束时进入半径内且新位置可达，该分配的首次抵达获得原有到点奖。接到新分配时若艇已在半径内，本次分配不发到点奖。改路、临时保持和重发同一终点都不会重置领取状态。有效终点从 A 换到 C 后再次分配 A，可以重新计奖。进度奖继续衡量对当前跟踪子点的接近。逐场验证 JSON 和训练边界内的回合记录均含 `search_arrivals`，列出获奖艇号、步数、该艇的分配序号、当步终点和动作前后坐标。
+当前协议为 `ch4.repaired_nominal_training.v3`。搜索艇每次物理动作前记录已安装分配的有效终点 A。艇从 0.9 m 半径外或边界进入半径内且新位置可达时，该次分配发一次原到点奖。接到分配时已处在圈内不发奖。改路、临时保持和重发同一终点保留原领取状态。A 换至 C 后再回 A 算新分配。观测索引 19（第 20 维）为本艇已获得 A 点到达奖的分配次数除以已实际执行的有效分配次数，初值为零。内部搜索点 B 可继续用于地图记账。训练和冻结逐场记录中的 `search_arrivals` 给出各次得奖的艇号、步数、分配序号和坐标。
 
-新协议默认写入 `work/ch4/nominal_retrained_v2/`。已有 `nominal_retrained_v1` 使用环境内部搜索点的奖励；新一轮训练应使用新目录和随机初始化。
+执行艇靠近当前有效的待命终点并保持低速时，按连续物理步累计。换终点、失稳或分配失效重置计数。同一回合的待命奖只领一次，最终捕获另按交接后的目标距离累计。奖励金额与任务成功判据沿用原配置。
+
+新名义训练默认写入 `work/ch4/nominal_retrained_v3/`。v1/v2 权重使用旧观测和奖励。v3 从随机初始化开始，可在同一版本、训练域、种子和平台内恢复。
 
 ## 从头训练与恢复
 
@@ -28,14 +30,22 @@ python -B -u -m ch4_nominal_baseline_v2.retrain train --execute --seeds 2729 --u
 
 ```bash
 python -B -m ch4_nominal_baseline_v2.retrain report --execute --until 200
-cat work/ch4/nominal_retrained_v2/curves.csv
+cat work/ch4/nominal_retrained_v3/reports/until_0200/curves.csv
 ```
 
-每次完成 32 场验证会更新 `curves.csv`，可以在另一终端读。训练列取最近 20 个完整训练回合的均值，验证列取 32 场的冻结策略均值。两者的回报都是团队未折扣的回合累计奖励。表中还包括碰撞场数、交接数、交接后条件成功率及平均惩罚完成步数。单个训练回合的结果保存在完整边界的 `state.pt` 内。画图可在训练暂停或结束后运行下列命令，使用环境中的 Matplotlib，输出同目录的 `curves.png`。
+每次完成 32 场验证会更新研究根目录的全程 `curves.csv`，可以在另一终端读。显式报告写到 `reports/until_XXXX/`，CSV、PNG 与选点使用相同截止回合。训练列取最近 20 个完整训练回合的均值，验证列取 32 场的冻结策略均值。回报是团队未折扣的回合累计奖励。表中还有碰撞数、交接数、交接后成功率及惩罚完成步数。画图用 Matplotlib。
 
 ```bash
 python -B -m ch4_nominal_baseline_v2.retrain report --execute --until 200 --plot
 ```
+
+已有 v1/v2 研究可从 `study.json`、逐点收据或已传回的 `curves.csv` 离线导出指定窗口。只有逐点收据参与正式选点。导出到单独目录，源数据可来自 Linux 或 Windows。
+
+```bash
+python -B ch4_cli.py report --output work/ch4/nominal_retrained_v2 --until 60 --plot --execute
+```
+
+若已有完整的 `admission/result.json`、选点记录和四组逐场回执，在这条报告命令加 `--recompute-admission`，即可导出数值上下界均经重算的 `admission_recomputed.json`。
 
 本次预先约定连续三个开发验证点作为稳定窗口，例如 160、180、200。每一点的三个种子平均成功率应至少为 70%，每个种子每一点至少成功 20/32，同时每个种子在三个点间最多相差 2 场。窗口末端三种子平均惩罚完成步数必须低于修复后的 D2。成功按实际完成步数计，失败统一计 500 步。多个窗口合格时，以末端的三种子平均代价最低者为候选，同值取更早的回合。三个种子使用同一个回合编号。
 
@@ -52,3 +62,16 @@ python -B -u -m ch4_nominal_baseline_v2.retrain admit --execute --until 200
 `admission/result.json` 的 `admitted` 遵循既有工程标准：跨种子平均成功率至少 60%，各种子至少 50%，相对 D2 的配对完成代价改善的 95% 置信区间下界大于零，且各种子的搜索、执行窗口覆盖率分别至少 80%、40%。窗口覆盖按该组场景中实际出现过原协议规定的有效阶段窗口的比例计算。先在每个场景内对三个种子的代价取平均，再按物理场景配对自助重采样 10,000 次。
 
 本次另设较高的研究目标。只有通过工程验收，且独立集平均成功率至少 70%、各种子至少 60%，`meets_high_success_target` 才为真。报告列出每个种子的实际成功率和碰撞数。主展示权重事先指定种子 2729，位置由 `selection.json` 中 `policies["2729"]["checkpoint"]` 给出。后续鲁棒对比仍保留三个种子及配对场景。
+
+## 参数随机化 MADDPG 与扰动评估
+
+名义与随机化组使用相同的单 Critic MADDPG、每艇 28 维输入、3 维残差动作、训练场景顺序和探索预算。随机化组按回合独立抽取公共流速幅值（0.05、0.10、0.15 m/s 等概率），以及每艇的阻力倍率（0.85–1.20）和水平推力倍率（0.85–1.10，区间内均匀）。训练种子和回合号确定训练用物理样本。开发扰动评估用场景种子确定样本，使所有权重和 D2 在每一场面对相同参数。逐场记录保存实际参数，Actor 只读取本艇观测。两组仍在普通工况进行原名义选点和准入。
+
+```bash
+python -B -u ch4_cli.py train --training-domain randomized --seeds 2729 --until 60 --execute
+python -B ch4_cli.py evaluate --training-domain nominal --seeds 2729 --until 60 --execute
+python -B -u ch4_cli.py stress --training-domain nominal --seeds 2729 --until 60 --execute
+python -B -u ch4_cli.py stress --training-domain randomized --seeds 2729 --until 60 --execute
+```
+
+`stress` 读取该回合已封存的权重，用 24 个开发场景保存逐场结果到各研究目录的 `mismatch_development/`。以上是物理参数随机化对照和扰动评估。在线动力学辨识及模型分歧下的鲁棒策略属于后续研究方法。历史 SAC 入口的观测和绝对动作协议不同，其结果应单列。

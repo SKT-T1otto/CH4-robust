@@ -53,6 +53,9 @@ class NominalStudyTests(unittest.TestCase):
         result = selection.admission(ref,policies,cfg)
         self.assertTrue(result["admitted"])
         self.assertTrue(result["meets_high_success_target"])
+        all_ten = selection.admission([dict(r, cost=r["cost"]+10) for r in rows], policies, cfg)
+        self.assertEqual(all_ten["paired_cost_ci95"], [10.0, 10.0])
+        self.assertTrue(all(type(v) is float for v in all_ten["paired_cost_ci95"]))
         self.assertFalse(selection.admission(rows,policies,cfg)["checks"]["paired_cost"])
         policies[4751] = [dict(r,success=i<40,executor_window=False) for i,r in enumerate(rows)]
         checks = selection.admission(ref,policies,cfg)["checks"]
@@ -71,8 +74,7 @@ class NominalStudyTests(unittest.TestCase):
         scene = self.catalog.scene("validation",3)
         with (NominalRuntime(self.catalog.config, scene, policy, NominalReplay(400,9100003),
                              episode_id=3, mode="evaluation", catalog=self.catalog) as runtime,
-              missions.assigned_search_arrivals(runtime.rt.env)):
-            missions.install_executor_navigation(runtime.rt)
+              missions.mission_feedback(runtime.rt)):
             expected = []
             for _ in range(2):
                 row = runtime.advance()
@@ -98,10 +100,19 @@ class NominalStudyTests(unittest.TestCase):
         self.assertEqual(weights,policy.verify_frozen())
 
     def test_real_training_entry_uses_live_policy_and_repair(self):
+        self.check_training_entry(None)
+
+    def test_randomized_training_uses_same_live_maddpg_and_applies_physical_parameters(self):
+        self.check_training_entry("randomized")
+
+    def check_training_entry(self, domain):
         class EndPrefix(Exception): pass
         original = NominalRuntime.advance
         with TemporaryDirectory() as temp:
-            session = study.NominalTrainer(2729, Path(temp)/"attempt", catalog=self.catalog)
+            session = study.NominalTrainer(2729, Path(temp)/"attempt", catalog=self.catalog, profile=domain)
+            self.assertIs(type(session.learner), study.SingleCriticLearner)
+            key = [47301, 2729, 0] if domain == "randomized" else None
+            expected = missions.episode_parameters(session.config["plant"], random_key=key)
             # Fill only a disposable synthetic buffer so the two real transitions
             # reach the first registered optimizer update without a training job.
             source = session.replay.bind_scene(self.catalog.scene("train",0),0)
@@ -113,6 +124,7 @@ class NominalStudyTests(unittest.TestCase):
             def bounded(rt):
                 self.assertEqual(rt.mode,"train")
                 self.assertTrue(rt.explore)
+                self.assertEqual(rt.world.plant.parameters, expected)
                 self.assertIn("_capture_search_arrival_rewards", vars(rt.rt.env.unwrapped))
                 self.assertEqual(type(rt.rt.controller.allocator.execution).__name__,"CurrentEndpointExecutionManager")
                 if rt.step==2: raise EndPrefix
@@ -148,7 +160,8 @@ class NominalStudyTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as output, patch.object(study,"train_seed",side_effect=AssertionError):
             study.main(["train","--until","200"])
         preview = json.loads(output.getvalue())
-        self.assertEqual(Path(preview["output"]).name, "nominal_retrained_v2")
+        self.assertEqual(Path(preview["output"]).name, "nominal_retrained_v3")
+        self.assertEqual(preview["plan"]["learner"], "MADDPG")
         self.assertEqual(preview["plan"]["search_arrival_reward"], "assigned_search_endpoint_once_v1")
 
     def test_old_study_rejected_before_training_or_evaluation(self):
@@ -161,6 +174,7 @@ class NominalStudyTests(unittest.TestCase):
                     ValueError, "Different experiment"):
                 study.main(["train", "--execute", "--output", str(old)])
             self.assertEqual(read_json(old/"study.json"), marker)
+            self.assertEqual([p.name for p in old.iterdir()], ["study.json"])
 
     def test_confirmation_freezes_common_weights_before_any_independent_scene(self):
         # Synthetic outcomes exercise the admission CLI workflow; no reserved scene is read.
