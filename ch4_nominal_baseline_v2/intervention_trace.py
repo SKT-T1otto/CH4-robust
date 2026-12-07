@@ -118,7 +118,7 @@ def trace(catalog, scene, policy, hull, mute_from=None):
             yield world
 
     with patch.object(records, "Branch", observed):
-        outcome = evaluate_one(catalog, "validation", scene, policy)
+        outcome = evaluate_one(catalog, "validation", scene, policy, replay_v4=True)
     if not rows or len(rows) != outcome["steps"]:
         raise ValueError("incomplete frozen trajectory")
     return dict(outcome=outcome, rows=rows, known_maps=maps)

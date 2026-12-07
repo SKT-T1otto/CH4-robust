@@ -74,7 +74,7 @@ class NominalStudyTests(unittest.TestCase):
         scene = self.catalog.scene("validation",3)
         with (NominalRuntime(self.catalog.config, scene, policy, NominalReplay(400,9100003),
                              episode_id=3, mode="evaluation", catalog=self.catalog) as runtime,
-              missions.mission_feedback(runtime.rt)):
+              missions.tracking_feedback(runtime.rt)):
             expected = []
             for _ in range(2):
                 row = runtime.advance()
@@ -126,6 +126,7 @@ class NominalStudyTests(unittest.TestCase):
                 self.assertTrue(rt.explore)
                 self.assertEqual(rt.world.plant.parameters, expected)
                 self.assertIn("_capture_search_arrival_rewards", vars(rt.rt.env.unwrapped))
+                self.assertIn("_maybe_detect_swept", vars(rt.rt.env.unwrapped))
                 self.assertEqual(type(rt.rt.controller.allocator.execution).__name__,"CurrentEndpointExecutionManager")
                 if rt.step==2: raise EndPrefix
                 return original(rt)
@@ -160,8 +161,9 @@ class NominalStudyTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as output, patch.object(study,"train_seed",side_effect=AssertionError):
             study.main(["train","--until","200"])
         preview = json.loads(output.getvalue())
-        self.assertEqual(Path(preview["output"]).name, "nominal_retrained_v4")
-        self.assertEqual(preview["plan"]["schema"], "ch4.repaired_nominal_training.v4")
+        self.assertEqual(Path(preview["output"]).name, "nominal_retrained_v5")
+        self.assertEqual(preview["plan"]["schema"], "ch4.repaired_nominal_training.v5")
+        self.assertIn("finder_tracking.py", preview["plan"]["sources"])
         self.assertIn("capture.py", preview["plan"]["sources"])
         self.assertEqual(preview["plan"]["learner"], "MADDPG")
         self.assertEqual(preview["plan"]["search_arrival_reward"], "assigned_search_endpoint_once_v1")

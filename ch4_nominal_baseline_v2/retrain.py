@@ -24,6 +24,7 @@ from chapter4_interval_robust.nominal_maddpg.trainer import Trainer
 from .amplitude import publish
 from .archived_reports import csv_points, recompute_admission
 from .capture import CAPTURE_HOLD
+from .finder_tracking import FINDER_TRACKING
 from .mission_feedback import SEARCH_PROGRESS, STANDBY_HOLD
 from .nominal_missions import episode_parameters, evaluate_one, parameter_record, train_episode
 from .search_arrival import SEARCH_ARRIVAL_REWARD
@@ -32,7 +33,8 @@ from .nominal_selection import (HIGH_TARGET_SEED_FLOOR, INTERVAL, MAX_SWING, MEA
 
 
 OUTPUT_ROOT = ROOT / "work/ch4"
-SCHEMA = "ch4.repaired_nominal_training.v4"
+SCHEMA = "ch4.repaired_nominal_training.v5"
+V4_SCHEMA = "ch4.repaired_nominal_training.v4"
 TRAINING_DOMAINS = ("nominal", "randomized")
 
 
@@ -40,16 +42,21 @@ def study_plan(training_domain="nominal"):
     if training_domain not in TRAINING_DOMAINS:
         raise ValueError("Unknown MADDPG training domain.")
     files = ("retrain.py", "nominal_selection.py", "nominal_missions.py", "navigation.py", "amplitude.py",
-             "search_arrival.py", "mission_feedback.py", "capture.py", "archived_reports.py")
+             "search_arrival.py", "mission_feedback.py", "capture.py", "archived_reports.py", "finder_tracking.py")
     return dict(schema=SCHEMA, base=build_identity(), learner="MADDPG", training_domain=training_domain,
                 search_arrival_reward=SEARCH_ARRIVAL_REWARD, search_progress=SEARCH_PROGRESS,
-                standby_hold=STANDBY_HOLD, capture_hold=CAPTURE_HOLD, development_domain="nominal",
+                standby_hold=STANDBY_HOLD, capture_hold=CAPTURE_HOLD, finder_tracking=FINDER_TRACKING,
+                development_domain="nominal",
                 sources={f:file_sha(Path(__file__).with_name(f)) for f in files},
                 seeds=list(SEEDS), primary_seed=SEEDS[0], residual_multiplier=1, validation_interval=INTERVAL,
                 validation_scenes=32, initial_budget=200, extension_limit=500,
                 independent_high_target=dict(mean_rate=MEAN_SUCCESS, each_seed_rate=HIGH_TARGET_SEED_FLOOR),
                 selection=dict(consecutive_points=3, mean_rate=MEAN_SUCCESS, minimum_successes=MIN_PER_SEED,
                                max_swing_in_scenes=MAX_SWING, cost_reference="repaired D2"))
+
+
+def boundary_identity(plan, seed):
+    return dict(**plan["base"], repaired_study=digest(plan), run_seed=seed)
 
 
 class NominalTrainer(Trainer):
@@ -64,9 +71,9 @@ class NominalTrainer(Trainer):
         execution = dict(schema=plan["schema"], schedule=load_execution()["schedule"],
                          validation_interval=INTERVAL, residual_multiplier=1, navigation="current_public_endpoints",
                          search_arrival_reward=SEARCH_ARRIVAL_REWARD, search_progress=SEARCH_PROGRESS,
-                         standby_hold=STANDBY_HOLD, capture_hold=CAPTURE_HOLD,
+                         standby_hold=STANDBY_HOLD, capture_hold=CAPTURE_HOLD, finder_tracking=FINDER_TRACKING,
                          training_domain=plan["training_domain"], learner="MADDPG")
-        return execution, dict(**plan["base"], repaired_study=digest(plan), run_seed=run_seed)
+        return execution, boundary_identity(plan, run_seed)
 
 
 @contextmanager
@@ -254,10 +261,14 @@ def report(root, study_sha, until, plot=False, *, destination=None, archive=Fals
 
 
 def frozen_policy(root, point, seed, catalog, training_domain):
+    return load_frozen_policy(root, point, seed, catalog, NominalTrainer.settings(seed, training_domain)[1])
+
+
+def load_frozen_policy(root, point, seed, catalog, identity):
     boundary = root/point["checkpoint"]
     if file_sha(boundary/"committed.json") != point["marker_sha256"]:
         raise ValueError("Selected checkpoint marker changed.")
-    state = read_boundary(boundary, NominalTrainer.settings(seed, training_domain)[1])
+    state = read_boundary(boundary, identity)
     if state["completed_episodes"] != point["episode"] or state["run_seed"] != seed:
         raise ValueError("Selected checkpoint does not match its training run.")
     learner = SingleCriticLearner(catalog.config, 0)
@@ -338,7 +349,7 @@ def main(argv=None):
         parser.error("--seeds selects distinct training or disturbance evaluation runs")
     if (args.report_dir is not None or args.recompute_admission) and args.mode != "report":
         parser.error("--report-dir and --recompute-admission are available in report mode")
-    name = "nominal_retrained_v4" if args.training_domain == "nominal" else "randomized_maddpg_v4"
+    name = "nominal_retrained_v5" if args.training_domain == "nominal" else "randomized_maddpg_v5"
     root = (args.output or OUTPUT_ROOT/name).expanduser().resolve()
     writable = OUTPUT_ROOT.resolve()
     if args.mode != "report" and (not root.is_relative_to(writable) or root == writable):
@@ -348,7 +359,7 @@ def main(argv=None):
         if not (root/"study.json").is_file():
             parser.error("missing source study.json")
         recorded = read_json(root/"study.json")
-        if recorded.get("schema") not in (SCHEMA, "ch4.repaired_nominal_training.v1",
+        if recorded.get("schema") not in (SCHEMA, V4_SCHEMA, "ch4.repaired_nominal_training.v1",
                                           "ch4.repaired_nominal_training.v2", "ch4.repaired_nominal_training.v3"):
             parser.error("unrecognized nominal study schema")
         study_sha = digest(recorded)

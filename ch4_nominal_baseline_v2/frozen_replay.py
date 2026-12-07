@@ -21,12 +21,34 @@ from .capture import _reflection_vertices
 from .nominal_missions import evaluate_one
 from .replay_metrics import (box_distances, collision_approaches, plot_timeouts, reachable_distance,
                              same_input_actions, separation_events, timeout_summary, write_report)
-from .retrain import SceneCatalog, frozen_policy, read_points, study_plan
+from .retrain import SceneCatalog, V4_SCHEMA, boundary_identity, load_frozen_policy, read_points, study_plan
 from .search_arrival import installed_hooks
 
 
 CHECKPOINTS = ((4751, 80), (4751, 200), (3733, 200))
 COLLISION_SCENE = 28
+
+
+def v4_replay_registration():
+    """Identify both the running compatibility code and the archived v4 release.
+
+    Unchanged sources are checked normally against the original study. The
+    two revised entry points must match the tested compatibility implementation
+    before loading the old checkpoint. Each full original scene receipt is
+    independently reproduced before its counterfactual is used.
+    """
+    plan = study_plan("nominal")
+    compatible = {"retrain.py": "fe99187bca0803dde66371f07474a66679f0bb27e8f9d4903e739a5e5404b16e",
+                  "nominal_missions.py": "d4f7d55c6fe16cc6523cc7a7f481b105abd60d80e8ceacd5adbea80c0c73bf84"}
+    if any(plan["sources"][name] != sha for name, sha in compatible.items()):
+        raise ValueError("v4 replay adapter source differs; the original v4 release is f3f60ac.")
+    plan["schema"] = V4_SCHEMA
+    del plan["finder_tracking"], plan["sources"]["finder_tracking.py"]
+    plan["sources"].update({
+        "retrain.py": "5a92294b4edcf389385e40c7a70ea329e1df9761eac5e2f508b5f671b1cb5d6f",
+        "nominal_missions.py": "7f57a11a926cdbb95b111e8d23fd64fc06dc73244f57649ddbaf1dc89959201c",
+    })
+    return plan
 
 
 def read_cohort(folder, study_hash, weight_hash, catalog):
@@ -126,7 +148,7 @@ def trace_mission(catalog, index, policy, *, collision):
                 yield world
 
     with patch.object(records, "Branch", observed_branch):
-        outcome = evaluate_one(catalog, "validation", index, policy)
+        outcome = evaluate_one(catalog, "validation", index, policy, replay_v4=True)
     return outcome, trace
 
 
@@ -146,7 +168,7 @@ def checked_trace(catalog, index, policy, expected, *, collision):
 def run(study, *, execute):
     torch.set_num_threads(1)
     plan = read_json(study / "study.json")
-    if plan != study_plan("nominal"):
+    if plan != v4_replay_registration():
         raise ValueError("Use the v4 nominal training source and the original Linux AUV environment.")
     catalog = SceneCatalog()
     study_hash = digest(plan)
@@ -174,7 +196,8 @@ def run(study, *, execute):
     policies = {}
     for seed, episode in CHECKPOINTS:
         print(f"Verifying checkpoint and loading frozen networks: seed {seed}, episode {episode}", flush=True)
-        policies[seed, episode] = frozen_policy(study, points[seed, episode], seed, catalog, "nominal")
+        identity = boundary_identity(plan, seed)
+        policies[seed, episode] = load_frozen_policy(study, points[seed, episode], seed, catalog, identity)
     print("Collision replay: D2", flush=True)
     collision_traces = {"D2": checked_trace(catalog, COLLISION_SCENE, ZeroResidualPolicy(),
                                             d2_rows[COLLISION_SCENE], collision=True)}

@@ -5,7 +5,7 @@
 
 ## 现在从哪里工作
 
-- 2026-12-03 起，主训练和评估使用四艇 MADDPG。普通工况与参数随机化共用 v4 任务反馈，Linux 命令见[MADDPG 运行说明](ch4_nominal_baseline_v2/RETRAIN.md)。历史 SAC 命令在脚本名后加 `compare-sac`。
+- 主训练和评估使用四艇 MADDPG。普通工况与参数随机化共用 v5 的发现艇跟踪与目标更新协议。历史 SAC 命令在脚本名后加 `compare-sac`。[MADDPG 运行说明](ch4_nominal_baseline_v2/RETRAIN.md)
 - 2026-11-13后续授权：已新增显式配置选择的SIRSA A+B v2实现，入口和限制见[代码实施说明](docs/chapter4/implementation_ab_v2_20261113/README.md)。原v1路径、旧方案和验证证据保留；v2正式性能仍待验收。
 - 2026-11-15续接：参数/schema、A+B与匹配对照/消融已落地；受限验收与仍待研究验证的边界见[验证报告](docs/chapter4/implementation_ab_v2_20261113/VALIDATION.md)。后续训练须使用当前源码和目标平台的v2收据，不混用历史权重或v1收据。
 

@@ -21,7 +21,7 @@ from ch4_nominal_baseline_v2.interventions import run
 from ch4_nominal_baseline_v2.mission_feedback import mission_feedback
 from ch4_nominal_baseline_v2.nominal_missions import evaluate_one
 from ch4_nominal_baseline_v2.saturation_panel import fixed_panel, measure
-from ch4_nominal_baseline_v2.retrain import study_plan
+from ch4_nominal_baseline_v2.frozen_replay import v4_replay_registration
 
 
 class Probe(ZeroResidualPolicy):
@@ -94,7 +94,7 @@ class FrozenInterventionTests(unittest.TestCase):
     def test_native_complete_mission_with_already_zero_residuals(self):
         # This nominal D2 case ends by an actual collision within the bounded test horizon.
         policy = ZeroResidualPolicy()
-        receipt = evaluate_one(self.catalog, "validation", 16, policy)
+        receipt = evaluate_one(self.catalog, "validation", 16, policy, replay_v4=True)
         self.assertLessEqual(receipt["steps"], 32)
         self.assertEqual(receipt["termination"], "obstacle_collision")
         pair = run_pair(self.catalog, 16, policy, 2, receipt)
@@ -138,7 +138,7 @@ class FrozenInterventionTests(unittest.TestCase):
     def test_preflight_selects_registered_cpu_mode_before_verifying_study(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root/"study.json").write_text(json.dumps(study_plan("nominal")), encoding="utf-8")
+            (root/"study.json").write_text(json.dumps(v4_replay_registration()), encoding="utf-8")
             torch.set_num_threads(2)
             try:
                 with self.assertRaisesRegex(ValueError, "Missing validation point"):

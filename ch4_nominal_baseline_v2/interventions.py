@@ -13,9 +13,9 @@ from chapter3_bser.learning.checkpoint import digest
 from chapter4_interval_robust.nominal_maddpg.checkpoint import read_boundary
 from chapter4_interval_robust.nominal_maddpg.config import ROOT, file_sha, read_json
 from . import intervention_trace, saturation_panel
-from .frozen_replay import read_cohort
+from .frozen_replay import read_cohort, v4_replay_registration
 from .nominal_selection import SEEDS
-from .retrain import NominalTrainer, SceneCatalog, frozen_policy, read_points, study_plan
+from .retrain import SceneCatalog, boundary_identity, load_frozen_policy, read_points
 
 
 EPOCHS = (20, 80, 200)
@@ -116,7 +116,7 @@ def run(study, execute=False):
         raise ValueError(f"Missing study.json under {study}. Use the original Linux v4 RUN directory.")
     torch.set_num_threads(1)
     plan = read_json(study/"study.json")
-    if plan != study_plan("nominal"):
+    if plan != v4_replay_registration():
         raise ValueError("Original v4 nominal protocol and source identity required.")
     catalog = SceneCatalog()
     study_hash = digest(plan)
@@ -142,7 +142,7 @@ def run(study, execute=False):
     print(f"Results directory: {out}", flush=True)
     cases, follow = [], []
     for seed in dict.fromkeys(s for s, _, _ in CASES):
-        policy = frozen_policy(study, points[seed,200], seed, catalog, "nominal")
+        policy = load_frozen_policy(study, points[seed,200], seed, catalog, boundary_identity(plan, seed))
         for s, scene, hull in CASES:
             if s != seed:
                 continue
@@ -165,7 +165,7 @@ def run(study, execute=False):
     figure = plot_follow(follow, out/"follow.png")
     print("Reading the common training observation panel (2729, ep 200).", flush=True)
     source = points[PANEL_SOURCE]
-    state = read_boundary(study/source["checkpoint"], NominalTrainer.settings(PANEL_SOURCE[0], "nominal")[1])
+    state = read_boundary(study/source["checkpoint"], boundary_identity(plan, PANEL_SOURCE[0]))
     if (state["run_seed"], state["completed_episodes"]) != PANEL_SOURCE:
         raise ValueError("Wrong training observation source.")
     panel = saturation_panel.fixed_panel(state["replay"], catalog)
@@ -173,7 +173,7 @@ def run(study, execute=False):
     saturation, by_scene = [], []
     for s, e in keys:
         print(f"Noise-free actor outputs: seed {s}, ep {e}", flush=True)
-        policy = frozen_policy(study, points[s,e], s, catalog, "nominal")
+        policy = load_frozen_policy(study, points[s,e], s, catalog, boundary_identity(plan, s))
         overall, detail = saturation_panel.measure(policy, panel)
         policy.verify_frozen()
         saturation.extend(dict(seed=s, episode=e, **r) for r in overall)

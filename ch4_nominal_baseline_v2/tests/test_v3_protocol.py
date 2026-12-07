@@ -104,7 +104,7 @@ class ProtocolTests(unittest.TestCase):
         preview = json.loads(out.getvalue())
         self.assertEqual(preview["plan"]["learner"], "MADDPG")
         self.assertEqual(preview["plan"]["training_domain"], "randomized")
-        self.assertEqual(Path(preview["output"]).name, "randomized_maddpg_v4")
+        self.assertEqual(Path(preview["output"]).name, "randomized_maddpg_v5")
         with patch("chapter4_interval_robust.cli.main") as old:
             ch4_cli.main(["compare-sac", "matrix"])
             old.assert_called_once_with(["matrix"])
