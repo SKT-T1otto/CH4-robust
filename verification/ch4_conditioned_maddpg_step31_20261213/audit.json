@@ -1,0 +1,18 @@
+{
+  "study": "4956f5e0d8622c08309ba5bc222008efb938971ba22895e371d98f56c1142cb4",
+  "portable": false,
+  "training_steps": 1536,
+  "evaluation_steps": 7193,
+  "missions": 48,
+  "seeds": {
+    "2729": {
+      "distinct_training_scenes": 2,
+      "initial_actor_sha256": "a78e238ef3517394cbf935764274ef615c1915bdf63b1c60f8408a07be9e195e",
+      "warmup_sha256": "ba690c501f69b2896003664652bd182dded5b1e7a7c0b5f1d8449da993860667",
+      "verified_scenes": 4
+    }
+  },
+  "verified": true,
+  "portable_copy_verified": true,
+  "resume_files_unchanged": 31
+}

@@ -1,0 +1,324 @@
+{
+  "schema": "ch4.identification.step45.files.v1",
+  "manifest": "verification/ch4_motion_identification_step45_20261212/FILES.json",
+  "parent_manifest": "verification/ch4_motion_identification_step44_20261212/FILES.json",
+  "parent_sha256": "31b3b140436a88a28ac6120f2e8e282273579f2fb7c3bf91a476eb936574a182",
+  "verification": {
+    "tests": 63,
+    "scenes": 24,
+    "episodes": 72,
+    "measurements": 720,
+    "physical_steps": 18938,
+    "context_rows": 30624,
+    "legacy_files": {
+      "CH3": 369,
+      "CH4": 103,
+      "CH5": 318
+    },
+    "prior_files": 308,
+    "independent_audit": {
+      "key": "04d471b77c365d31fe277b12cf4610b6d7cfdf816874d3cdc2799aa950e2badf",
+      "code": {
+        "consistency_audit.py": "59e19ec0bbafa94c971ad5aa8c5990acf824704d8daf193e3416e1670f7a14c8",
+        "consistency_context.py": "cd69621fa155cfd51333f711c63c7449a9d33e88af3076ac5cc318382a641128"
+      },
+      "context": "97ffc2a2734f4b4a1316529401ab3f44b95476d197a4186a614784043b6f80e4",
+      "scores": 13653,
+      "forecasts": 13386,
+      "blocked_slots": 85741,
+      "weight": 8.448797217397441e-14,
+      "max_parameter": 3.6895160260286275e-08,
+      "max_metric": 4.420197263765857e-10
+    }
+  },
+  "files": {
+    "ch4_identification/consistency_collect.py": {
+      "bytes": 8513,
+      "sha256": "f238c7cf4ee81749d0fcc3de55bd0effc736971cb3de25d931f7ce80b79cfe07"
+    },
+    "ch4_identification/consistent_flow.py": {
+      "bytes": 5244,
+      "sha256": "ec5861671b5c0906e761914fcc339a782d518b2aa59710bbd545bf7651d67cf8"
+    },
+    "ch4_identification/consistency_replay.py": {
+      "bytes": 4450,
+      "sha256": "113608b6b5e57f908d897d3ac2271119241301129d1ab5104266cce187fcd1cc"
+    },
+    "ch4_identification/consistency_study.py": {
+      "bytes": 11236,
+      "sha256": "9eb72d824eadf0e2234d5b0b8a8526ce238191452ea9da05c14e3a7014ef6c6a"
+    },
+    "ch4_identification/consistency_report.py": {
+      "bytes": 10199,
+      "sha256": "7317c975e8a7d297ad451e577260385c5c4bcc6e76a35c3904d80f8c8069801e"
+    },
+    "ch4_identification/consistency_audit.py": {
+      "bytes": 8436,
+      "sha256": "59e19ec0bbafa94c971ad5aa8c5990acf824704d8daf193e3416e1670f7a14c8"
+    },
+    "ch4_identification/consistency_context.py": {
+      "bytes": 1889,
+      "sha256": "cd69621fa155cfd51333f711c63c7449a9d33e88af3076ac5cc318382a641128"
+    },
+    "ch4_identification/consistency_plot.py": {
+      "bytes": 5420,
+      "sha256": "10c232ce86ce44cc06d978ce13438644cb7b0350d426dbc8eec456a393a34425"
+    },
+    "ch4_identification/test_consistency.py": {
+      "bytes": 10057,
+      "sha256": "9fc94293b9b320d5cdaa2aea1c2dce2234915c4f2d7c5a1b07e99a433af8d0e4"
+    },
+    "ch4_identification/STEP45.md": {
+      "bytes": 10163,
+      "sha256": "224d3a5f44e5dd7cd159e273a20aac3f3f3e5b9a4394d3af6a1d99fde3d671a7"
+    },
+    "work/ch4/identification_d2_v5_consistency/collection.json": {
+      "bytes": 13848,
+      "sha256": "24dfaa0a57d0b5bffc5d060deabd997951d92a641308b1ac3b7d38656c9f9f2f"
+    },
+    "work/ch4/identification_d2_v5_consistency/registration.json": {
+      "bytes": 118914,
+      "sha256": "17d180818e91372ae130322fea7da9660fe32202c47d42a9892deb5956787dfe"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_000.json.gz": {
+      "bytes": 146259,
+      "sha256": "67e89575f854919cc3564d0916b687269b8982960557d73b95f67d265e5803a3"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_001.json.gz": {
+      "bytes": 420423,
+      "sha256": "ebf7dc957249b0847fec737785dade81d6c19030891022015d706a33cc8332ec"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_002.json.gz": {
+      "bytes": 280206,
+      "sha256": "a46dc2986bfcda6dd45045ecf1a0d497f0e9ffd8453c57bae59dc77b9c723b27"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_003.json.gz": {
+      "bytes": 117291,
+      "sha256": "058b0d4898deed9b9ded979fcc35bb78f89e0598983dd18340c14b74cab46f86"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_004.json.gz": {
+      "bytes": 243459,
+      "sha256": "652991671b1f01eb1ead421edac28c9f3b81a58fa22064994b9a17f92fa5f05f"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_005.json.gz": {
+      "bytes": 243663,
+      "sha256": "b2cf9cbdfffa1f180e94636720a3da25e606640b001b219e716714aa9b0dabca"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_006.json.gz": {
+      "bytes": 282136,
+      "sha256": "bb6a78cd9d59a71a2abc29cf5a3626435558d1cd1d3fbf8cb1b1f3e504aee187"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_007.json.gz": {
+      "bytes": 302668,
+      "sha256": "bcfb6684633d3e3a85fa5b30d30c53105088d20e1809755b5e880ef4e3e52653"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_008.json.gz": {
+      "bytes": 324887,
+      "sha256": "6b78eee19d122807c5dbee0b2eab741bed0e6a664d0cbd509ce190eec02d23f1"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_009.json.gz": {
+      "bytes": 344236,
+      "sha256": "b44fcb1bf69a5ccf7fecdf4bf0eb2dec211388db90111438c2ef05866e5f5856"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_010.json.gz": {
+      "bytes": 239488,
+      "sha256": "ebfdbac27f208fac89c15c8aa7bda13917f4703d757053579d3e8e731a8a3b68"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_011.json.gz": {
+      "bytes": 393240,
+      "sha256": "08335d24f994fdb2d8a2e15be09cf6a811210a6513b2968d1d28c928c936d22d"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_012.json.gz": {
+      "bytes": 187553,
+      "sha256": "c3fc5eb5e8177ff1dc6c20d5dc3b8501d4fd2045ca9bde67f0b4ad72f1f17db1"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_013.json.gz": {
+      "bytes": 129829,
+      "sha256": "0786457d35bd4b8f5f2af8ae412b6b9b89209eaa7d3ef1efd9580bd374d01587"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_014.json.gz": {
+      "bytes": 101927,
+      "sha256": "2a1a6620d21828738e25a02f5129d6c2eb1aaa10ac96a32ae69a6e85f94bab0e"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_015.json.gz": {
+      "bytes": 38143,
+      "sha256": "08b9645b84bf6a5ef1700f31bf9261e1df275f98da6c0059c1884331c4f4a41f"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_016.json.gz": {
+      "bytes": 389958,
+      "sha256": "33caaa55dfb2fbe1efbb06c8c60be5ce18ac3f1f3a0b1c33e9a57bc5bd4832f1"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_017.json.gz": {
+      "bytes": 359014,
+      "sha256": "c37f429eeb0fc2337c51ef5aaa2656c873a6577c0a3d261119cd8affeca620cb"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_018.json.gz": {
+      "bytes": 122818,
+      "sha256": "ddddcd7dd748cbff96949a0f6b8afebdc536c4f9b22b400a916aa37dcc3a0e55"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_019.json.gz": {
+      "bytes": 199952,
+      "sha256": "864ee8521e06095f3758b83f428bb37df27bbb5bb2d79dfec46e7ef876522345"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_020.json.gz": {
+      "bytes": 329959,
+      "sha256": "bb5226f3e8afeeee255d37cf5dc151221a7d77ed6fed1d6292d148a2d2c6eabc"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_021.json.gz": {
+      "bytes": 343859,
+      "sha256": "ba56e653c374ff748ce5272464ded6e8e5efe1aca91e98026eff82b6d29e3918"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_022.json.gz": {
+      "bytes": 18226,
+      "sha256": "d60f9eda63ff2a476429d0353be3b48ef45dc072298e84ded2bdbc9d40fa8ed3"
+    },
+    "work/ch4/identification_d2_v5_consistency/scene_023.json.gz": {
+      "bytes": 327346,
+      "sha256": "7d94f6f9144e30eb85560877b024e942c127f0e8eb0282cf250a7008f66bf761"
+    },
+    "work/ch4/identification_d2_v5_consistency/study.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/complete.json": {
+      "bytes": 183,
+      "sha256": "396e0647352fa242df06796d9a3f97a348713d39c2d09b3fe4720ef51cab5cdc"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/protocol.json": {
+      "bytes": 1372,
+      "sha256": "f96573f2218ab6d1df093311688ce414a5e6c283560d64cf3556cf558ab2a384"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/report/audit.json": {
+      "bytes": 554,
+      "sha256": "90f6b65d0dca748b04185b1026085f19413dc9f3d034f8f773280dd2ad55ca61"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/report/consistency.png": {
+      "bytes": 210180,
+      "sha256": "ac782d29bac5620322cb8e1f7400314667a58784a7a180b256c1860ed15f24f7"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/report/context.csv": {
+      "bytes": 3775865,
+      "sha256": "97ffc2a2734f4b4a1316529401ab3f44b95476d197a4186a614784043b6f80e4"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/report/diagnostics.csv": {
+      "bytes": 1611289,
+      "sha256": "8a212c7f729338d935cde35ff61bb86047e36361eed7410ec0c494dfe3f5e903"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/report/means.csv": {
+      "bytes": 150989,
+      "sha256": "c36a5b6ca0b4116bd41672a4d645da5ea82608c5374d17ea16cc76a63bddadb0"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/report/results.json": {
+      "bytes": 6175326,
+      "sha256": "cb00f3505c66a5de06499294adc516167c8a328ef0c559716f5efc260878bd4d"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/report/scenes.csv": {
+      "bytes": 3785906,
+      "sha256": "5159ea9262da40d152b698c40468b774f67a22342a1721b2eae1e3dd3b2046f9"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_000.json": {
+      "bytes": 653388,
+      "sha256": "4a340157e35d92bf9305d21f912e11f054cbc53e6abb2196d333dffcb2e16539"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_001.json": {
+      "bytes": 657851,
+      "sha256": "872ee625ec90e6c3428b4bc90d9f27851a59fbee07cc5f23345a916b1b250470"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_002.json": {
+      "bytes": 656218,
+      "sha256": "3594a28ebc9f6419ee51962fc57ffdd7e48d7423149d6408bbdb9c3d395ffb42"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_003.json": {
+      "bytes": 654360,
+      "sha256": "2876c92d432dfa60b58e817377764e2a9bc97031de2eceda9adcb219cb60640f"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_004.json": {
+      "bytes": 649772,
+      "sha256": "c7bc198421f5fbe6a968bff24749e32787f4d716284bbe7f82292aa712deeccf"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_005.json": {
+      "bytes": 648271,
+      "sha256": "60fbb1cd1a1b0d8a1fe05fcec94a59918ade2bf7a3647374e3df741091f6320e"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_006.json": {
+      "bytes": 656409,
+      "sha256": "d7cd93509ed72b463241f86cd5b92680af74940da672d8e0f3d7c0908a02cc9b"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_007.json": {
+      "bytes": 656454,
+      "sha256": "8abb6d523ac0398eb75d605a793cf3ada8b412eb1a4a1c13d934c475b5790bfc"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_008.json": {
+      "bytes": 651788,
+      "sha256": "668eb7f6d19b2f642094cdb4727a400563a11dcf5d7d8b2c753d7d0490803001"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_009.json": {
+      "bytes": 657378,
+      "sha256": "0d442929dbb1eef79bd50993ae3bf270993a5924591dbfeceaa65f25108d4aea"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_010.json": {
+      "bytes": 657202,
+      "sha256": "fb8489bd8abd86d9c9d683cd01c1048d5509f98d4e82838dc5df0955b8418575"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_011.json": {
+      "bytes": 649965,
+      "sha256": "64b605346140d12f1f5b4a0bb65e93213af021993a7d37ac7f91aa7ff08a85d4"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_012.json": {
+      "bytes": 654601,
+      "sha256": "6483404cb0cc0788c31e40bbe4acf0fd9204dd44b7ef1b439c020a243d48c291"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_013.json": {
+      "bytes": 650046,
+      "sha256": "c1117129daf66f4bab8612025fdbcba4ad29567b66ba4ef7f50898fd6451eb67"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_014.json": {
+      "bytes": 650647,
+      "sha256": "8cd27fd4c514bd694204d69bfc138510d450c9acc96ebf57ac372bf131ac42c7"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_015.json": {
+      "bytes": 627188,
+      "sha256": "8e21444ab5ebe668ea071219335e79cd60656f2e7d44f8774e6e0c171f923b9f"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_016.json": {
+      "bytes": 657030,
+      "sha256": "79c83f70d4cc4586e8b1a8bd3c525973b1dcf258e14cd5afd226e4bdbac29229"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_017.json": {
+      "bytes": 656836,
+      "sha256": "e537c3fc09fc6c3cf381e8ba5a74251c12ad340f460165a4a554d53094e88a46"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_018.json": {
+      "bytes": 649772,
+      "sha256": "e3ae2bce84b14cab78085b865164c486728a4bcb6bf4e94705c667f99e568e91"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_019.json": {
+      "bytes": 657049,
+      "sha256": "8dc6da02e8fc767bb1bf03d32d46e59a5889d8e7569042d282f1a2a213619557"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_020.json": {
+      "bytes": 656577,
+      "sha256": "32134625783369bf787cbe050abf0bd2cda4128e5061704b6c71f724ac3c5b03"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_021.json": {
+      "bytes": 657333,
+      "sha256": "9f02685b16eb28103c6da0a6abb12b74ccbac7755ee9e9ceba135606ea83dc1b"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_022.json": {
+      "bytes": 621738,
+      "sha256": "22b61aa26421119545c57bdfc30ccb0bd1dcfea2b379769a0cbe099552053992"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/scene_023.json": {
+      "bytes": 656582,
+      "sha256": "004dc8f33405efac013f514ec570aea20adc54982fd2b2a318b562748a1358ba"
+    },
+    "work/ch4/identification_d2_v5_consistency_scores/study.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification/ch4_motion_identification_step45_20261212/REPORT.md": {
+      "bytes": 16735,
+      "sha256": "07cf4347f6c4083ba848de89090d01fd27050a1a9a578b7a12de61eb52909af0"
+    }
+  }
+}

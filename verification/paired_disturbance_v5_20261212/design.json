@@ -1,0 +1,1857 @@
+{
+  "schema": "ch4.v5.paired_disturbance.design.v1",
+  "group": "mismatch_development",
+  "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+  "physical_protocol_sha256": "2d83be8fbdf5a1e4fc96fbecf0acd6715ad00270e059fe2690f5f92b7243f369",
+  "design_sha256": "469a151afda7696d8143aa81bf8cb05e00d4f65706029cdd4b2408924a87c2e7",
+  "design": [
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400000",
+        "scenario_seed": 6400000,
+        "group": "mismatch_development",
+        "scene_sha256": "ddc5788affe7eb74bc002e0ad46072fda72f1e49add34580719468665a327abd",
+        "physical_fingerprint": "fb6fe0a2971695e7ac3b04c18a943f90ba0af3b65799d7a806538e9f92d2b49b",
+        "episode_id": 0
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.188268330002982,
+            0.9513124922399456,
+            0.9237867860957669,
+            0.9165496538998201
+          ],
+          "thrust": [
+            0.977599457252473,
+            1.0759044477091213,
+            0.9523507878364659,
+            0.9912663631962302
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.05,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.05,
+          "drag": [
+            1.188268330002982,
+            0.9513124922399456,
+            0.9237867860957669,
+            0.9165496538998201
+          ],
+          "thrust": [
+            0.977599457252473,
+            1.0759044477091213,
+            0.9523507878364659,
+            0.9912663631962302
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400001",
+        "scenario_seed": 6400001,
+        "group": "mismatch_development",
+        "scene_sha256": "430ed89bdd11c4dea1036e11e2e3eb87e6961efc0575e2c64310f7a5c982305d",
+        "physical_fingerprint": "1e4b2d1c3b2d36a527fa74f9483f1904a221222fb1c0cb638d2fa8d21af1466f",
+        "episode_id": 1
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.0860894643606518,
+            1.1793073094360813,
+            1.0022265497679363,
+            1.1625047693774897
+          ],
+          "thrust": [
+            1.0844921989346112,
+            0.8744038244597134,
+            1.0140915500473542,
+            1.0550587434911272
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.15,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.15,
+          "drag": [
+            1.0860894643606518,
+            1.1793073094360813,
+            1.0022265497679363,
+            1.1625047693774897
+          ],
+          "thrust": [
+            1.0844921989346112,
+            0.8744038244597134,
+            1.0140915500473542,
+            1.0550587434911272
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400002",
+        "scenario_seed": 6400002,
+        "group": "mismatch_development",
+        "scene_sha256": "fa5288f5a951fe37d7a4c3eeab920e31b06dbb5d9aa351a3089a8bccf267860b",
+        "physical_fingerprint": "3dbf8dee7e1fba7821cb084d384fce442b051d2a222daaf26c99fe01af524e9f",
+        "episode_id": 2
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.0853396533533926,
+            0.9227576239450764,
+            1.1088013505065417,
+            1.1855558149778962
+          ],
+          "thrust": [
+            1.0348255329409703,
+            1.0648091584326431,
+            0.9806664927342316,
+            0.9125513587493813
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.05,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.05,
+          "drag": [
+            1.0853396533533926,
+            0.9227576239450764,
+            1.1088013505065417,
+            1.1855558149778962
+          ],
+          "thrust": [
+            1.0348255329409703,
+            1.0648091584326431,
+            0.9806664927342316,
+            0.9125513587493813
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400003",
+        "scenario_seed": 6400003,
+        "group": "mismatch_development",
+        "scene_sha256": "000f440e59fb9c44e3fb76a0e98a190b22fd247a3c7ab164a8893eece255b1c1",
+        "physical_fingerprint": "fa0df69843f2a06176e754037a67c6af721def61ad04f8b03cd79ebde410217e",
+        "episode_id": 3
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.181415131239575,
+            1.0961824054032983,
+            1.1661455181934415,
+            1.184953747831436
+          ],
+          "thrust": [
+            0.9997153178899653,
+            1.0599330615532487,
+            0.8695114294407925,
+            1.080567855761367
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.15,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.15,
+          "drag": [
+            1.181415131239575,
+            1.0961824054032983,
+            1.1661455181934415,
+            1.184953747831436
+          ],
+          "thrust": [
+            0.9997153178899653,
+            1.0599330615532487,
+            0.8695114294407925,
+            1.080567855761367
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400004",
+        "scenario_seed": 6400004,
+        "group": "mismatch_development",
+        "scene_sha256": "02265a82ebcaf1e1ec37575bb2c1e77327b5ab7b12a952da1baaedcfda390e07",
+        "physical_fingerprint": "b8b0b20217a10fbee13ee72d8d3c3f114649d8a64ff292468611b02aa0838ffa",
+        "episode_id": 4
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            0.9976176582178992,
+            1.0471850606199131,
+            0.9401325914374895,
+            1.0243153215895842
+          ],
+          "thrust": [
+            0.8899869245795048,
+            0.893787382111239,
+            0.9996262723800948,
+            0.8862742426900253
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.05,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.05,
+          "drag": [
+            0.9976176582178992,
+            1.0471850606199131,
+            0.9401325914374895,
+            1.0243153215895842
+          ],
+          "thrust": [
+            0.8899869245795048,
+            0.893787382111239,
+            0.9996262723800948,
+            0.8862742426900253
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400005",
+        "scenario_seed": 6400005,
+        "group": "mismatch_development",
+        "scene_sha256": "c7b1ca7d839e1d67e6526053af286af51cdef297e54f1045037347a4a75b8402",
+        "physical_fingerprint": "9c8b960c64a9a5fd315827843112444a2122a3dde49102ac3f24f1d2ebf46134",
+        "episode_id": 5
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.0144943228959518,
+            1.085639544898631,
+            0.9196797997769506,
+            0.914441542892242
+          ],
+          "thrust": [
+            0.9488371490463052,
+            1.031095646871727,
+            0.9779434963732774,
+            1.0703508434137423
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.15,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.15,
+          "drag": [
+            1.0144943228959518,
+            1.085639544898631,
+            0.9196797997769506,
+            0.914441542892242
+          ],
+          "thrust": [
+            0.9488371490463052,
+            1.031095646871727,
+            0.9779434963732774,
+            1.0703508434137423
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400006",
+        "scenario_seed": 6400006,
+        "group": "mismatch_development",
+        "scene_sha256": "e73114b958aacff83af23d509cca61283b7fa00d4506ee7c21aa59c203d80774",
+        "physical_fingerprint": "462ed5c6e43dcff39b03a85f24282db840a9334e0adddf085e263f3802097e08",
+        "episode_id": 6
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.19757741284681,
+            0.938798200598313,
+            0.9971978419930594,
+            1.165408240069334
+          ],
+          "thrust": [
+            0.8961120951318461,
+            0.91974255598403,
+            0.9511468784683963,
+            0.877100869010347
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.05,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.05,
+          "drag": [
+            1.19757741284681,
+            0.938798200598313,
+            0.9971978419930594,
+            1.165408240069334
+          ],
+          "thrust": [
+            0.8961120951318461,
+            0.91974255598403,
+            0.9511468784683963,
+            0.877100869010347
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400007",
+        "scenario_seed": 6400007,
+        "group": "mismatch_development",
+        "scene_sha256": "afa120e24e4749294d0ed4c930c471ab320d745a0a4ee4324af1b35e89a91137",
+        "physical_fingerprint": "1b93bd07b661e8a2a4546b0d1c74227ce312da031dce0112f019bb571b2a5fff",
+        "episode_id": 7
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            0.88258139257506,
+            0.9781370181863884,
+            1.1217479633090948,
+            1.000676284308436
+          ],
+          "thrust": [
+            0.8954448618287217,
+            0.9032555983412935,
+            1.0333326533929958,
+            0.9092887992479859
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.15,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.15,
+          "drag": [
+            0.88258139257506,
+            0.9781370181863884,
+            1.1217479633090948,
+            1.000676284308436
+          ],
+          "thrust": [
+            0.8954448618287217,
+            0.9032555983412935,
+            1.0333326533929958,
+            0.9092887992479859
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400008",
+        "scenario_seed": 6400008,
+        "group": "mismatch_development",
+        "scene_sha256": "ea039f31ad4ac1c74e8f5abb8fc7935e6493163f16e608e482495ea49167ae34",
+        "physical_fingerprint": "8cadb99fb1d9c7531d8e16589a7f0ddc3765904b92771487f4697c71bdfe7e92",
+        "episode_id": 8
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.154820892977843,
+            1.1970124816716847,
+            1.0104614154277811,
+            1.0266018331937414
+          ],
+          "thrust": [
+            1.0914956812211325,
+            1.052696084853655,
+            0.9224814305057737,
+            1.0344670503139755
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.05,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.05,
+          "drag": [
+            1.154820892977843,
+            1.1970124816716847,
+            1.0104614154277811,
+            1.0266018331937414
+          ],
+          "thrust": [
+            1.0914956812211325,
+            1.052696084853655,
+            0.9224814305057737,
+            1.0344670503139755
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400009",
+        "scenario_seed": 6400009,
+        "group": "mismatch_development",
+        "scene_sha256": "8bd6005f90e6cc0115f36364d4217e454eab6fa18964b67161fc8212ebd46c8f",
+        "physical_fingerprint": "9e10f05a36f76df799de7f02553ae928fd98266d05efaf46ec7d4d660789a666",
+        "episode_id": 9
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            0.9430282087425239,
+            0.891483197308449,
+            0.98495022364291,
+            0.8951118466686109
+          ],
+          "thrust": [
+            1.028736165370309,
+            0.8542379357038706,
+            1.043672818916952,
+            0.8958607774119761
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.15,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.15,
+          "drag": [
+            0.9430282087425239,
+            0.891483197308449,
+            0.98495022364291,
+            0.8951118466686109
+          ],
+          "thrust": [
+            1.028736165370309,
+            0.8542379357038706,
+            1.043672818916952,
+            0.8958607774119761
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400010",
+        "scenario_seed": 6400010,
+        "group": "mismatch_development",
+        "scene_sha256": "05e68cb37826492027ee0315811b2ee91721e63b523c689a592ed887b3cbb06b",
+        "physical_fingerprint": "5c7cd89dd1380378f7460035903db92d9670d3ed84f17916f49953c86a42ac95",
+        "episode_id": 10
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            0.9014287153191575,
+            0.8531804121505314,
+            0.8570410971727608,
+            1.0141355812647463
+          ],
+          "thrust": [
+            1.0106272101113285,
+            0.9422697254276247,
+            0.8618023277066801,
+            1.0683455105480801
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.05,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.05,
+          "drag": [
+            0.9014287153191575,
+            0.8531804121505314,
+            0.8570410971727608,
+            1.0141355812647463
+          ],
+          "thrust": [
+            1.0106272101113285,
+            0.9422697254276247,
+            0.8618023277066801,
+            1.0683455105480801
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400011",
+        "scenario_seed": 6400011,
+        "group": "mismatch_development",
+        "scene_sha256": "d0315a6a98e80adcc9916b0f1da0c6574eec072a3646d35a59473db9f45f9977",
+        "physical_fingerprint": "4bf8992347e37eac594373b080c362351ed6d40ab3acde2b1483bafa22cefc85",
+        "episode_id": 11
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.1501949143289911,
+            1.1752157253343714,
+            1.1125474286046138,
+            1.001403188153072
+          ],
+          "thrust": [
+            0.9133244911761199,
+            0.9208024333132159,
+            1.0864887312346179,
+            0.8922585831685016
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.15,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.15,
+          "drag": [
+            1.1501949143289911,
+            1.1752157253343714,
+            1.1125474286046138,
+            1.001403188153072
+          ],
+          "thrust": [
+            0.9133244911761199,
+            0.9208024333132159,
+            1.0864887312346179,
+            0.8922585831685016
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400012",
+        "scenario_seed": 6400012,
+        "group": "mismatch_development",
+        "scene_sha256": "6af6ea8ee1a2d734b8ac2d9badf39cebf440f25e4b8268ee648a37c3ec497dc0",
+        "physical_fingerprint": "69980d5f27a4a9798d3b33a84c306c31bc860e9068ce3b4fa3b50bbb62ddbe79",
+        "episode_id": 12
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.0584873315075314,
+            1.11308406909054,
+            0.9851902146694057,
+            1.1582112986736437
+          ],
+          "thrust": [
+            1.0211165200838184,
+            0.8681854421828415,
+            0.9025055889565836,
+            0.9077296429288241
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.05,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.05,
+          "drag": [
+            1.0584873315075314,
+            1.11308406909054,
+            0.9851902146694057,
+            1.1582112986736437
+          ],
+          "thrust": [
+            1.0211165200838184,
+            0.8681854421828415,
+            0.9025055889565836,
+            0.9077296429288241
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400013",
+        "scenario_seed": 6400013,
+        "group": "mismatch_development",
+        "scene_sha256": "9fa0c4f207343effa43aa6fb0d52167835a14a9e1d5f9f57b0e0ad0879c4f932",
+        "physical_fingerprint": "83310fc7e7391bee2e59186e228f102714019afba00930143fb621b2d7f9770a",
+        "episode_id": 13
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            0.9272414515662211,
+            1.1515395766039687,
+            1.0395392455226256,
+            1.161874109654251
+          ],
+          "thrust": [
+            0.8802731051885231,
+            0.9030346480761605,
+            0.8987348547169912,
+            1.006507695982235
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.15,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.15,
+          "drag": [
+            0.9272414515662211,
+            1.1515395766039687,
+            1.0395392455226256,
+            1.161874109654251
+          ],
+          "thrust": [
+            0.8802731051885231,
+            0.9030346480761605,
+            0.8987348547169912,
+            1.006507695982235
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400014",
+        "scenario_seed": 6400014,
+        "group": "mismatch_development",
+        "scene_sha256": "3f9d722c33dd0a34e538146021399f798eb7aa856e0a590e7b8f232fc467328a",
+        "physical_fingerprint": "6ae13f0721c3a55402b3a63ea6aa2c1bdf69db0719530c34d69c05bf27fa93a3",
+        "episode_id": 14
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            0.9690762131352723,
+            0.9849688163129052,
+            1.0607426897774714,
+            1.193762170262289
+          ],
+          "thrust": [
+            0.9553917642719728,
+            0.9961475076560286,
+            0.91427773478307,
+            0.8720082067718782
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.05,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.05,
+          "drag": [
+            0.9690762131352723,
+            0.9849688163129052,
+            1.0607426897774714,
+            1.193762170262289
+          ],
+          "thrust": [
+            0.9553917642719728,
+            0.9961475076560286,
+            0.91427773478307,
+            0.8720082067718782
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400015",
+        "scenario_seed": 6400015,
+        "group": "mismatch_development",
+        "scene_sha256": "0e408a748cefa5a0cf2b5d38472e9353553947466709d9a5198692047c0d8283",
+        "physical_fingerprint": "ac28dde0b79ff53a7848cb002cc62b007e9c5918c4927ce5474f1ad76ecbb0e6",
+        "episode_id": 15
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.097414598341589,
+            1.0132985654738116,
+            1.0681050017690215,
+            0.8783381344023388
+          ],
+          "thrust": [
+            0.9947637594612574,
+            0.9288568746764677,
+            0.8729212630807792,
+            1.0241121909942361
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.15,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.15,
+          "drag": [
+            1.097414598341589,
+            1.0132985654738116,
+            1.0681050017690215,
+            0.8783381344023388
+          ],
+          "thrust": [
+            0.9947637594612574,
+            0.9288568746764677,
+            0.8729212630807792,
+            1.0241121909942361
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400016",
+        "scenario_seed": 6400016,
+        "group": "mismatch_development",
+        "scene_sha256": "76785f5d581a517a6491b41c24f5b3fde73a6ced8648d8ba94970bbd06b32593",
+        "physical_fingerprint": "79f7abc8d7305d3aa57b8e63eec21e26ff576318dc21ea47d376d37bee275125",
+        "episode_id": 16
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            0.9349996318886917,
+            1.1013434129986064,
+            0.8541499018002591,
+            0.8805090495856168
+          ],
+          "thrust": [
+            1.041407247560284,
+            1.0841454019071213,
+            0.905161552524949,
+            1.0793861899737747
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.05,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.05,
+          "drag": [
+            0.9349996318886917,
+            1.1013434129986064,
+            0.8541499018002591,
+            0.8805090495856168
+          ],
+          "thrust": [
+            1.041407247560284,
+            1.0841454019071213,
+            0.905161552524949,
+            1.0793861899737747
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400017",
+        "scenario_seed": 6400017,
+        "group": "mismatch_development",
+        "scene_sha256": "5f4a8c71f6f476a52616ca5544a63da949eaa7c7bdaf22e655b84e217e133044",
+        "physical_fingerprint": "c10813fd81500af3ed6a6d196c04a88e167617885052ad8971bbcf4a7e32d84b",
+        "episode_id": 17
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.1885444984590379,
+            1.1956105739260998,
+            0.8552692178238853,
+            1.1781561184467286
+          ],
+          "thrust": [
+            1.034717962898504,
+            1.091129741445867,
+            1.0785045002182119,
+            1.094401701292086
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.15,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.15,
+          "drag": [
+            1.1885444984590379,
+            1.1956105739260998,
+            0.8552692178238853,
+            1.1781561184467286
+          ],
+          "thrust": [
+            1.034717962898504,
+            1.091129741445867,
+            1.0785045002182119,
+            1.094401701292086
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400018",
+        "scenario_seed": 6400018,
+        "group": "mismatch_development",
+        "scene_sha256": "c77f7dde319d1e6cdcbf1522c492f25dc4898d1f4eaad8267556efd1a7a647dc",
+        "physical_fingerprint": "1f21523114d7c788e83651629aedbc9c33da7ffbd1f163908d014a821896b214",
+        "episode_id": 18
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.1112680773509929,
+            0.9524804477163655,
+            0.9998536820625695,
+            1.1754282225496524
+          ],
+          "thrust": [
+            0.9224363550116563,
+            1.0762966748893277,
+            1.0885431574170557,
+            0.9363926125391934
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.05,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.05,
+          "drag": [
+            1.1112680773509929,
+            0.9524804477163655,
+            0.9998536820625695,
+            1.1754282225496524
+          ],
+          "thrust": [
+            0.9224363550116563,
+            1.0762966748893277,
+            1.0885431574170557,
+            0.9363926125391934
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400019",
+        "scenario_seed": 6400019,
+        "group": "mismatch_development",
+        "scene_sha256": "53b088126bebd3a125afa1d0623f9ec6870c46f6e0ba652d4a684318a0d6bee0",
+        "physical_fingerprint": "799c53772a35f1675cae770bdd6b45fd23628343d403b9235b8f8b86d809eba5",
+        "episode_id": 19
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.0817831202739643,
+            0.986579913273224,
+            1.0945730480414835,
+            1.0561631088615884
+          ],
+          "thrust": [
+            0.8771787352151144,
+            0.9081910791311135,
+            1.09542460322407,
+            0.9345944095794546
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.15,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.15,
+          "drag": [
+            1.0817831202739643,
+            0.986579913273224,
+            1.0945730480414835,
+            1.0561631088615884
+          ],
+          "thrust": [
+            0.8771787352151144,
+            0.9081910791311135,
+            1.09542460322407,
+            0.9345944095794546
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400020",
+        "scenario_seed": 6400020,
+        "group": "mismatch_development",
+        "scene_sha256": "d9fa0b890700ba404587719731cbdf4782b2f27fac9734499f94a22c4faf5eab",
+        "physical_fingerprint": "abb76316e91776f04e64964e629ca571e4962307b3fb1b2e73085c8b7a0241b6",
+        "episode_id": 20
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.1230753264443945,
+            0.9812566349488105,
+            0.9198575696881138,
+            0.9912977008794357
+          ],
+          "thrust": [
+            0.8829234509540607,
+            0.9869489447894957,
+            1.074121521212219,
+            0.9814334573303609
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.05,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.05,
+          "drag": [
+            1.1230753264443945,
+            0.9812566349488105,
+            0.9198575696881138,
+            0.9912977008794357
+          ],
+          "thrust": [
+            0.8829234509540607,
+            0.9869489447894957,
+            1.074121521212219,
+            0.9814334573303609
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400021",
+        "scenario_seed": 6400021,
+        "group": "mismatch_development",
+        "scene_sha256": "01df9bf659e9180bc6eeee6dbcb1e50247a3c2533d3d51d1a640e0c69833c54d",
+        "physical_fingerprint": "6e694994c16d1fe8e4c3da479c897d57d78b497d7df44b1e6bb5cd832a0b2858",
+        "episode_id": 21
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            0.9110616192558152,
+            1.012516971305235,
+            1.0687110011137253,
+            0.8817366727042607
+          ],
+          "thrust": [
+            0.8595341851159707,
+            1.0348405482815746,
+            0.9222767472725383,
+            1.078267190051674
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.15,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.15,
+          "drag": [
+            0.9110616192558152,
+            1.012516971305235,
+            1.0687110011137253,
+            0.8817366727042607
+          ],
+          "thrust": [
+            0.8595341851159707,
+            1.0348405482815746,
+            0.9222767472725383,
+            1.078267190051674
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400022",
+        "scenario_seed": 6400022,
+        "group": "mismatch_development",
+        "scene_sha256": "3002fdb46d0655d318feffee30268eb96d022354cc10cc9a527e4d48a500c2c2",
+        "physical_fingerprint": "33942c9681f29597da5aa715c92928dc414270da7803a88bd053abcaa75ac455",
+        "episode_id": 22
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.111284508005646,
+            1.1650488642938623,
+            1.0671471087686517,
+            0.8904148397213255
+          ],
+          "thrust": [
+            0.9478961143710051,
+            1.0886796516794377,
+            1.0322993117553405,
+            0.8530850698471089
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.05,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.05,
+          "drag": [
+            1.111284508005646,
+            1.1650488642938623,
+            1.0671471087686517,
+            0.8904148397213255
+          ],
+          "thrust": [
+            0.9478961143710051,
+            1.0886796516794377,
+            1.0322993117553405,
+            0.8530850698471089
+          ],
+          "law": "linear"
+        }
+      }
+    },
+    {
+      "source": {
+        "catalog_sha256": "780bdf15b344ee4763903eea1544e58f858e46a7e618efcee9c01793207159e3",
+        "scenario_id": "ch4_nominal_maddpg_mismatch_development_6400023",
+        "scenario_seed": 6400023,
+        "group": "mismatch_development",
+        "scene_sha256": "e5cd017ca9ff80203d3906eaf7247a281595ec653b3f37a749ffc5a6c9627783",
+        "physical_fingerprint": "d55bd93184cfc9048daeb17a675487b5e53814c33cc65767fa3d42330e3477b9",
+        "episode_id": 23
+      },
+      "parameters": {
+        "nominal": {
+          "beta": 0.1,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "vehicle_only": {
+          "beta": 0.1,
+          "drag": [
+            1.0822856446897153,
+            1.1015032932562758,
+            1.1159483855446872,
+            1.1086529690581246
+          ],
+          "thrust": [
+            0.883791969742575,
+            0.9118909987355166,
+            0.9753435526727126,
+            0.8821483870390313
+          ],
+          "law": "linear"
+        },
+        "current_only": {
+          "beta": 0.15,
+          "drag": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thrust": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "law": "linear"
+        },
+        "combined": {
+          "beta": 0.15,
+          "drag": [
+            1.0822856446897153,
+            1.1015032932562758,
+            1.1159483855446872,
+            1.1086529690581246
+          ],
+          "thrust": [
+            0.883791969742575,
+            0.9118909987355166,
+            0.9753435526727126,
+            0.8821483870390313
+          ],
+          "law": "linear"
+        }
+      }
+    }
+  ]
+}

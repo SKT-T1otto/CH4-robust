@@ -4,6 +4,9 @@
 
 ## 从这里开始
 
+- [工作二 Step 3.1 训练、配对分析与短程角色对照](ch4_conditioned_maddpg/RUN.md)
+- [工作一多工况辨识](ch4_identification/README.md) · [多艇一致性检验](ch4_identification/STEP45.md)
+- [工作二在线辨识和条件化 Critic](ch4_conditioned_maddpg/README.md)
 - [MADDPG v5 的发现艇跟踪、Linux 训练与冻结评估](ch4_nominal_baseline_v2/RETRAIN.md)
 - [第四章入口与快照边界](CH4_START_HERE.md)
 - [A+B v2实现、对照、消融及运行命令](docs/chapter4/implementation_ab_v2_20261113/README.md)
@@ -18,11 +21,23 @@
 | `core/` | 原四艇环境、动力学、任务判定、地图和公共规划接口 |
 | `chapter3_bser/` | 第四章所需的冻结强化学习/任务运行底座及其父版本实现 |
 | `ch4_nominal_baseline_v2/` | 当前 MADDPG v5 任务反馈、训练调度、报告和验收 |
+| `ch4_identification/` | 单艇辨识、协同水流估计、鲁棒融合与消融 |
+| `ch4_conditioned_maddpg/` | 训练期 Critic 条件化、同预算实验与冻结策略分析 |
 | `chapter4_interval_robust/` | 单 Critic MADDPG 学习器及旧 SAC 区间方法 |
 | `configs/`、`checks/` | 原底座与第四章配置、对照/消融、机制检查和夹具 |
 | `cli.py`、`ch4_cli.py`、`tools/`、`scripts/` | 底座和第四章运行、审计与验证入口 |
 | `provenance/`、`_snapshot/`、`verification/` | 不可变父版本映射、来源演化和验证器依赖的证据 |
 | `docs/`、`references/legacy_ch4_source/` | 研究/实现说明、原计划及只读旧CH4参考；后者不进入运行依赖 |
+
+## 工作二 Linux 入口
+
+在 AUV 环境中从仓库根目录运行。当前 Git 版本包含所需脚本，无需叠加历史更新包或复制 Windows 权重。
+
+```bash
+bash ch4_conditioned_maddpg/step31_linux.sh check
+```
+
+检查通过后可用 `bash ch4_conditioned_maddpg/step31_linux.sh start` 显式启动小预算训练。默认每组 2048 个团队步，12 个开发场景，三组共 144 场冻结评估。下节的 `ch4_cli.py` 命令用于 v5 基座。
 
 ## 本地或Linux启动
 

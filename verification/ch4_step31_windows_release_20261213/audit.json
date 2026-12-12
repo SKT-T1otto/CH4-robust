@@ -1,0 +1,61 @@
+{
+  "pilot": {
+    "study": "4956f5e0d8622c08309ba5bc222008efb938971ba22895e371d98f56c1142cb4",
+    "portable": false,
+    "training_steps": 1536,
+    "evaluation_steps": 7193,
+    "missions": 48,
+    "seeds": {
+      "2729": {
+        "distinct_training_scenes": 2,
+        "initial_actor_sha256": "a78e238ef3517394cbf935764274ef615c1915bdf63b1c60f8408a07be9e195e",
+        "warmup_sha256": "ba690c501f69b2896003664652bd182dded5b1e7a7c0b5f1d8449da993860667",
+        "verified_scenes": 4
+      }
+    },
+    "verified": true
+  },
+  "prefixes": 8,
+  "physical_steps": 236,
+  "updates": 0,
+  "executor_gate_always_open": true,
+  "control_reproductions": 3,
+  "comparisons": {
+    "none_both vs none_executor": {
+      "paired_steps": 28,
+      "max_distance": {
+        "end_m": 0.0,
+        "command_mps2": 0.0,
+        "physics_waypoint_m": 0.0,
+        "final_waypoint_m": 0.0
+      }
+    },
+    "none_search vs D2_zero": {
+      "paired_steps": 32,
+      "max_distance": {
+        "end_m": 0.0,
+        "command_mps2": 0.0,
+        "physics_waypoint_m": 0.0,
+        "final_waypoint_m": 0.0
+      }
+    },
+    "full_both vs full_executor": {
+      "paired_steps": 28,
+      "max_distance": {
+        "end_m": 0.0,
+        "command_mps2": 0.0,
+        "physics_waypoint_m": 0.0,
+        "final_waypoint_m": 0.0
+      }
+    },
+    "full_search vs D2_zero": {
+      "paired_steps": 32,
+      "max_distance": {
+        "end_m": 0.0,
+        "command_mps2": 0.0,
+        "physics_waypoint_m": 0.0,
+        "final_waypoint_m": 0.0
+      }
+    }
+  }
+}

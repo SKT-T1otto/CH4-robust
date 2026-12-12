@@ -1,0 +1,101 @@
+{
+  "schema": "ch4.work2.step31.windows_release.v1",
+  "manifest": "verification/ch4_step31_windows_release_20261213/FILES.json",
+  "parent_manifest": "verification/ch4_conditioned_maddpg_step31_20261213/FILES.json",
+  "parent_sha256": "96e599bf8866fae0b08ec0adff75329d992fc1ebf8836afeb786fd35c090dd5a",
+  "verification": {
+    "legacy_files": {
+      "CH3": 369,
+      "CH4": 103,
+      "CH5": 318
+    },
+    "legacy_sha256_match": true,
+    "checked_previous_manifests": 9,
+    "checks": 101,
+    "training_updates": 0,
+    "frozen_prefixes": 8,
+    "steps": 236
+  },
+  "files": {
+    "ch4_conditioned_maddpg/paired_review.py": {
+      "bytes": 6438,
+      "sha256": "723dd311a2b0accece83372dc13bca410b82b045823124abae01e3f8d30412ab"
+    },
+    "ch4_conditioned_maddpg/role_probe.py": {
+      "bytes": 10523,
+      "sha256": "b1e97c3dfec4943929aa0ea29857ff15a77edf5c9ec6ac587e601d33418141c2"
+    },
+    "ch4_conditioned_maddpg/RUN.md": {
+      "bytes": 3737,
+      "sha256": "6f738dbd734acce3b4d3bd11dbbb9301471dd8dcf64b9bc6debe70217957f162"
+    },
+    "ch4_conditioned_maddpg/test_pilot_diagnostics.py": {
+      "bytes": 5549,
+      "sha256": "9951eac7bb661103c044af48ed92293c9aad9fbcb473b6b02742dd1b0252ccbb"
+    },
+    "README.md": {
+      "bytes": 4941,
+      "sha256": "3f08797ded9f501b11a7ea5723c1e161d93e70e0e6a12f802fca86d0091e0f25"
+    },
+    "verification/ch4_step31_windows_release_20261213/audit.json": {
+      "bytes": 1546,
+      "sha256": "024d13f7495ac6f446b0e6e55b9b98be77e363895aa4c9943a456dbed078625a"
+    },
+    "verification/ch4_step31_windows_release_20261213/REPORT.md": {
+      "bytes": 4558,
+      "sha256": "fac65921af209b72dbd2296125292690aec31cfbb6832760ec7895f95722c160"
+    },
+    "verification/ch4_step31_windows_release_20261213/tests.json": {
+      "bytes": 11267,
+      "sha256": "fe3270e76bf10f2a0d58edcf102ea27a6078999506e7d4b40203618c84e8baf9"
+    },
+    "work/ch4/conditioned_step31_review_2729/changes.json": {
+      "bytes": 22175,
+      "sha256": "84887a2b3b2f7d8fe07e32c9165548bc8ee247c065071485fea29660f81abfc4"
+    },
+    "work/ch4/conditioned_step31_review_2729/REPORT.md": {
+      "bytes": 981,
+      "sha256": "8b3c967bd462d20ac06796aa87fe502d09ecaf00b6b40a0e7d544769f6129367"
+    },
+    "work/ch4/conditioned_step31_roles_2729_002/D2_zero.json": {
+      "bytes": 77721,
+      "sha256": "1cb20700c170bc16bbddd8b66fd2f8d00a725be96d96ef92b030ff208a85d8e3"
+    },
+    "work/ch4/conditioned_step31_roles_2729_002/full_both.json": {
+      "bytes": 80477,
+      "sha256": "e2fc3921f314b5890ef99e2a16bf081bf85d5100309081d70679058a3d2a62d3"
+    },
+    "work/ch4/conditioned_step31_roles_2729_002/full_executor.json": {
+      "bytes": 72643,
+      "sha256": "549aeded5f901fc605cb38f7da477cb0c1954f6f77a88ec966eb17674b76b4a5"
+    },
+    "work/ch4/conditioned_step31_roles_2729_002/full_search.json": {
+      "bytes": 86694,
+      "sha256": "8fa2ecdb8703a75201b92a8447dcc35242275c866156108bc2cf3c8a606704b9"
+    },
+    "work/ch4/conditioned_step31_roles_2729_002/none_both.json": {
+      "bytes": 80493,
+      "sha256": "29343ebef9326d391deb0d755069f5d6be78fbe94e8ba99a430b5952ead1cc39"
+    },
+    "work/ch4/conditioned_step31_roles_2729_002/none_executor.json": {
+      "bytes": 72673,
+      "sha256": "f52288756df6b885d926d7af777230243210c7b15e398fd943e758f70ac93c3f"
+    },
+    "work/ch4/conditioned_step31_roles_2729_002/none_search.json": {
+      "bytes": 86666,
+      "sha256": "a2241ee070a147f2cb278d53f44fa2a2ff880bff8ac77a4cf11e1a1fa1cb5daa"
+    },
+    "work/ch4/conditioned_step31_roles_2729_002/plan.json": {
+      "bytes": 1093,
+      "sha256": "bcc9af30a4737a653be5fc123461ed7320e9d2643f69f41085fa6f314f005521"
+    },
+    "work/ch4/conditioned_step31_roles_2729_002/point_both.json": {
+      "bytes": 80506,
+      "sha256": "58d08b4d2b584bb9bccab78e9272d586f8e4fd5bbc90cc623c9766945773473c"
+    },
+    "work/ch4/conditioned_step31_roles_2729_002/summary.json": {
+      "bytes": 3634,
+      "sha256": "c7a6ea41666721b17ae2b5d4a9c92796a2386fc7cf7c2864574caf4b8690d14e"
+    }
+  }
+}

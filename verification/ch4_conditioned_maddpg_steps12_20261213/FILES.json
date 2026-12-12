@@ -1,0 +1,107 @@
+{
+  "schema": "ch4.work2.step12.files.v1",
+  "parent_manifest": "verification/ch4_motion_identification_step45_20261212/FILES.json",
+  "parent_sha256": "23db55ed3f9ab29dad5d94c1b19f01bda49e6fbf9429484f483123202a7925bd",
+  "manifest": "verification/ch4_conditioned_maddpg_steps12_20261213/FILES.json",
+  "verification": {
+    "tests": 77,
+    "new_tests": 14,
+    "mechanism_prefixes": 8,
+    "simulation_steps": 184,
+    "updates_per_temporary_learner": 4,
+    "training_checkpoints": 0,
+    "legacy_files": {
+      "CH3": 369,
+      "CH4": 103,
+      "CH5": 318
+    },
+    "legacy_sha256_match": true,
+    "prior_files": 380,
+    "prior_manifests": 7,
+    "archived_runs": 72,
+    "task_decision_windows": 1,
+    "local_velocity_comparisons": 852
+  },
+  "files": {
+    "ch4_conditioned_maddpg/__init__.py": {
+      "bytes": 76,
+      "sha256": "58cd55f0fde7866bad00c5be63f25dc997a12348a8ed86cecb2661039f491d5f"
+    },
+    "ch4_conditioned_maddpg/archive.py": {
+      "bytes": 5948,
+      "sha256": "800d1a77165d69573d350b5acb70357fd53fa04baada5c220caa4de0fcbfaf8b"
+    },
+    "ch4_conditioned_maddpg/audit.py": {
+      "bytes": 7869,
+      "sha256": "00b05e1601aa08077e6f6cb52e4733caf70106320dfb1ef9efef4294aca65995"
+    },
+    "ch4_conditioned_maddpg/learner.py": {
+      "bytes": 8280,
+      "sha256": "b6b3bd23a2b6241132582e093a53e38e515b1f9db786de15ff1f9eded133ff48"
+    },
+    "ch4_conditioned_maddpg/live.py": {
+      "bytes": 11743,
+      "sha256": "20f53a3bfa89e8d949ee6d734cce5e31ce1f16f296d2b87bb5d6787cd9b15277"
+    },
+    "ch4_conditioned_maddpg/mechanism.py": {
+      "bytes": 4999,
+      "sha256": "acab927359637f776f40f13b09f891a39118408d23337847729080b4a96b0802"
+    },
+    "ch4_conditioned_maddpg/online.py": {
+      "bytes": 6903,
+      "sha256": "76cb5de2d413a8a479609a25a803c1d38198f347ef34211100ff9fab0e92bed0"
+    },
+    "ch4_conditioned_maddpg/rank.py": {
+      "bytes": 4964,
+      "sha256": "147ae2e8938a144c93d413b77536eba68b83cf8413c3ada1dbc72826ac7b730b"
+    },
+    "ch4_conditioned_maddpg/README.md": {
+      "bytes": 7986,
+      "sha256": "c12569943284051ca0026ae0754d933f59b4495fd51a54e5ee66af27318ebf06"
+    },
+    "ch4_conditioned_maddpg/replay.py": {
+      "bytes": 4526,
+      "sha256": "a95fffe1a5cf76554db4f7af6496682a98247ad602a185aad9b591a51896a7b6"
+    },
+    "ch4_conditioned_maddpg/runtime.py": {
+      "bytes": 2835,
+      "sha256": "2eca7613ca64b388b1cb501d3759176744c45820a0937ec13fd565b79a6655fc"
+    },
+    "ch4_conditioned_maddpg/test_conditioning.py": {
+      "bytes": 11876,
+      "sha256": "60ed21a2263bbed1658bf53b6bfa3cfe6e0ad574565051bef520374fc123bb75"
+    },
+    "ch4_conditioned_maddpg/test_rank.py": {
+      "bytes": 2147,
+      "sha256": "6b837dfa07c2510157a4392db3cd4e610e2f3424f69f93c5d65e8b34cc3f627a"
+    },
+    "verification/ch4_conditioned_maddpg_steps12_20261213/REPORT.md": {
+      "bytes": 9118,
+      "sha256": "356a6e82059a2aada1c70cba058b18b3397a6c544f43893cd1798d51769bc02b"
+    },
+    "verification/ch4_conditioned_maddpg_steps12_20261213/tests.json": {
+      "bytes": 8531,
+      "sha256": "9cc73f646a29b99556240f28a4a36e64212dee3175363fecd8822f88cb8d0243"
+    },
+    "work/ch4/conditioned_maddpg_steps12/audit.json": {
+      "bytes": 1125,
+      "sha256": "391de63af23327839d3810344ac863b02285759b170554e7e3a4ed6ee6e0608b"
+    },
+    "work/ch4/conditioned_maddpg_steps12/live.json": {
+      "bytes": 266329,
+      "sha256": "a0cf426418afbc7ee59695474fd49b6c1d15763695cd1df9b82547f9d11ef13f"
+    },
+    "work/ch4/conditioned_maddpg_steps12/plan.json": {
+      "bytes": 2397,
+      "sha256": "7cbfc53c401b02c1690ea637320fa02097a893bcfb9b23f18ecc9396d71cad13"
+    },
+    "work/ch4/conditioned_maddpg_steps12/prefixes.json": {
+      "bytes": 715724,
+      "sha256": "789ed08b5561cfb89fd4e6125ca05ba90b627a67823bb1bdb0786c93fac7bc68"
+    },
+    "work/ch4/conditioned_maddpg_steps12/study.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

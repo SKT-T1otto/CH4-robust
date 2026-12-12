@@ -1,0 +1,128 @@
+{
+  "schema": "ch4.identification.step3.files.v1",
+  "manifest": "verification/ch4_motion_identification_step3_20261212/FILES.json",
+  "parent_manifest": "verification/ch4_motion_identification_steps12_20261212/FILES.json",
+  "parent_sha256": "76f506e8a242097ce774fb95c2686348d5bed6400a2e64293419c468b2f994cf",
+  "files": {
+    "ch4_identification/adaptive.py": {
+      "bytes": 4497,
+      "sha256": "bdc4ca18f8502a75a2e2b05e7fed225f5c151405e18a65770deb5d649dba32a9"
+    },
+    "ch4_identification/adaptive_study.py": {
+      "bytes": 13314,
+      "sha256": "f0c969fa5e5ef8d4abce2f3803dd2243d95b5a21b5e664d5e64f2ca44151dcf2"
+    },
+    "ch4_identification/adaptive_report.py": {
+      "bytes": 8126,
+      "sha256": "e7b260b962e5cfbd3afae356b5dcbdc0b5a37d2401313ddfd8be9039b7a54488"
+    },
+    "ch4_identification/test_adaptive.py": {
+      "bytes": 5964,
+      "sha256": "671a13b68bb799f6f1aaee15f7f1c107864817cfbe6a7e2e8f3f90c6549f5be2"
+    },
+    "ch4_identification/STEP3.md": {
+      "bytes": 4993,
+      "sha256": "d57509aa9a04f98d9fee50194acfe6454f1a69fa7267d97ec63d820596a80532"
+    },
+    "work/ch4/identification_d2_v5_adaptive/calibration.json": {
+      "bytes": 1344,
+      "sha256": "28eeb294f4df405d3220679af7e7fd3c5da8f00dc8f052a7d1f0deb6229a55a9"
+    },
+    "work/ch4/identification_d2_v5_adaptive/protocol.json": {
+      "bytes": 1638,
+      "sha256": "cf580218e65b5afb0708a833e8d1a6f79fb283b00ecb8fe5124659a4352b1971"
+    },
+    "work/ch4/identification_d2_v5_adaptive/report/paired.json": {
+      "bytes": 130353,
+      "sha256": "17515939c983ae569c8c3ff42a0ea7287e38fdfcb8fb25fc0974742b097ce57d"
+    },
+    "work/ch4/identification_d2_v5_adaptive/report/paired.png": {
+      "bytes": 116477,
+      "sha256": "a6297829764ece636769992a1bf447049be2e41a773d5375d7a93c7ba046575e"
+    },
+    "work/ch4/identification_d2_v5_adaptive/report/per_scene.csv": {
+      "bytes": 288327,
+      "sha256": "3e8744ce5e7ffb7a65a0811b4d100c9387508a48647d5606e4b69c28349ceb2d"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_008.json": {
+      "bytes": 143141,
+      "sha256": "3290cd3cd659077666802e258f872fe5fc3ebc5e9db66f66082e93d02149cdb3"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_009.json": {
+      "bytes": 143059,
+      "sha256": "ce9d740759ed91e102f89ee6ab01ed9c3769c8b8f5b325708c9cbba84de6819d"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_010.json": {
+      "bytes": 143227,
+      "sha256": "8afd3b8fbd16458b24ee5751ae548bd62c4fdcab65e098ad3f33ec5d97772521"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_011.json": {
+      "bytes": 143130,
+      "sha256": "78560baead060ede7ce140a2c88634aa48c83db569247c5fa3afceac6a62f55c"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_012.json": {
+      "bytes": 143125,
+      "sha256": "54b54d8d90fb894240a1f4e4407e9dd6b151e2224a4c7722a47be361ee5313e9"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_013.json": {
+      "bytes": 143348,
+      "sha256": "24fc3d1370ff16d94c5362616e35af1ddc35329deb9b00b4535ed9b51f67f7b1"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_014.json": {
+      "bytes": 145069,
+      "sha256": "8174d9600a2875413aa9fa76368752e3c32cec16f4a1f4ae70db2b6e996822b3"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_015.json": {
+      "bytes": 143560,
+      "sha256": "0286c70b41004468489d1e03eec7372f18e7e1ad21b09e9cabe309e1717cf2e3"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_016.json": {
+      "bytes": 410513,
+      "sha256": "59d7c68c05b9265c0e5c8f6beb5308261bfc449a0b8519a82f3e10689992e078"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_017.json": {
+      "bytes": 405507,
+      "sha256": "4d7cd9f85030c4f1fa7b3d81bfa6dee89b5fdeeb14d93e3fd01a0e312c374351"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_018.json": {
+      "bytes": 450781,
+      "sha256": "58bf594b452f17da30c219069ca6f8535c8195c4f22eb330289463f287f64d25"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_019.json": {
+      "bytes": 420952,
+      "sha256": "58b1606c9fdab7d1d36fb08cc04165da00bce6a5a448c634490a491c9054f213"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_020.json": {
+      "bytes": 467372,
+      "sha256": "6ab6f3cd5349cee9013f18f8a1f608e6d37e32abd794f5c42990556e278324cd"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_021.json": {
+      "bytes": 436667,
+      "sha256": "faeb1a8cab3173c82508db73d506a8bcc1e3d42e33675b5a895269304af9debe"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_022.json": {
+      "bytes": 467471,
+      "sha256": "6a420597d9a1c4313098ceb877739a5a803bfd43663274fd253db9205d7fcfe2"
+    },
+    "work/ch4/identification_d2_v5_adaptive/scene_023.json": {
+      "bytes": 446531,
+      "sha256": "7bbd68220a1b81df2b433770682544e5b4d219de8b569991325e769bc122a8bb"
+    },
+    "work/ch4/identification_d2_v5_adaptive/selection.json": {
+      "bytes": 6517,
+      "sha256": "5c472ab96f11750706edf3f15914b1c4980115cf8a4ff7b185b3983086cb2b2c"
+    },
+    "work/ch4/identification_d2_v5_adaptive/study.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/ch4/identification_d2_v5_adaptive/summary.json": {
+      "bytes": 657298,
+      "sha256": "01ecbc6d3acb038c46a9def8cdbc889df1c85c46b6ce0537fef515f2c25586ce"
+    },
+    "verification/ch4_motion_identification_step3_20261212/REPORT.md": {
+      "bytes": 9830,
+      "sha256": "012c7804dd8fb2fe1513ef95f1c666db7052e1e8fe367742407212bbbabd0941"
+    }
+  }
+}

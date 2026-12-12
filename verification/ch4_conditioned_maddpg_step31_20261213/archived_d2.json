@@ -1,0 +1,184 @@
+{
+  "archive": "work/ch4/identification_d2_v5",
+  "source_sha": "bd58a17df1b4ecea69582b2bd0394a2b394777ce6b30c75626bd06ce281c7299",
+  "v5_d2": "c0af9961e1f2db554e9c5004333861077f5740d30393667317bb2444e93dd5a9",
+  "archived_only": true,
+  "paired": [
+    {
+      "index": 0,
+      "condition": "nominal",
+      "reset_sha256": "acd5a6d4e52f248ff3564f76dc4ed89d70a29dfd6c04c6514a6e2d05f652556b",
+      "source_sha": "edae0fc285245e91e12b1423dd9f92e8901c56613d7f61d4c888be2af0b12d9d",
+      "reason": "obstacle_collision",
+      "steps": 352,
+      "delivery": null,
+      "contact_boats": [
+        1
+      ]
+    },
+    {
+      "index": 0,
+      "condition": "vehicle_only",
+      "reset_sha256": "acd5a6d4e52f248ff3564f76dc4ed89d70a29dfd6c04c6514a6e2d05f652556b",
+      "source_sha": "edae0fc285245e91e12b1423dd9f92e8901c56613d7f61d4c888be2af0b12d9d",
+      "reason": "timeout",
+      "steps": 400,
+      "delivery": null,
+      "contact_boats": []
+    },
+    {
+      "index": 0,
+      "condition": "current_only",
+      "reset_sha256": "acd5a6d4e52f248ff3564f76dc4ed89d70a29dfd6c04c6514a6e2d05f652556b",
+      "source_sha": "edae0fc285245e91e12b1423dd9f92e8901c56613d7f61d4c888be2af0b12d9d",
+      "reason": "timeout",
+      "steps": 400,
+      "delivery": null,
+      "contact_boats": []
+    },
+    {
+      "index": 0,
+      "condition": "combined",
+      "reset_sha256": "acd5a6d4e52f248ff3564f76dc4ed89d70a29dfd6c04c6514a6e2d05f652556b",
+      "source_sha": "edae0fc285245e91e12b1423dd9f92e8901c56613d7f61d4c888be2af0b12d9d",
+      "reason": "obstacle_collision",
+      "steps": 254,
+      "delivery": null,
+      "contact_boats": [
+        1
+      ]
+    },
+    {
+      "index": 1,
+      "condition": "nominal",
+      "reset_sha256": "69590ab22e1a67eb47fd6d69a9da8ce5ef495d013f633fc95ff5d4ccd0858df6",
+      "source_sha": "e33a5d32578aa566d8c79a96450e9969e4c72d5eef380d78aca4709c5f5ef378",
+      "reason": "timeout",
+      "steps": 400,
+      "delivery": null,
+      "contact_boats": []
+    },
+    {
+      "index": 1,
+      "condition": "vehicle_only",
+      "reset_sha256": "69590ab22e1a67eb47fd6d69a9da8ce5ef495d013f633fc95ff5d4ccd0858df6",
+      "source_sha": "e33a5d32578aa566d8c79a96450e9969e4c72d5eef380d78aca4709c5f5ef378",
+      "reason": "success",
+      "steps": 307,
+      "delivery": 236,
+      "contact_boats": []
+    },
+    {
+      "index": 1,
+      "condition": "current_only",
+      "reset_sha256": "69590ab22e1a67eb47fd6d69a9da8ce5ef495d013f633fc95ff5d4ccd0858df6",
+      "source_sha": "e33a5d32578aa566d8c79a96450e9969e4c72d5eef380d78aca4709c5f5ef378",
+      "reason": "success",
+      "steps": 314,
+      "delivery": 244,
+      "contact_boats": []
+    },
+    {
+      "index": 1,
+      "condition": "combined",
+      "reset_sha256": "69590ab22e1a67eb47fd6d69a9da8ce5ef495d013f633fc95ff5d4ccd0858df6",
+      "source_sha": "e33a5d32578aa566d8c79a96450e9969e4c72d5eef380d78aca4709c5f5ef378",
+      "reason": "obstacle_collision",
+      "steps": 74,
+      "delivery": null,
+      "contact_boats": [
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "condition": "nominal",
+      "reset_sha256": "7d8c417ecc567f687602438eb501665ec3d59f8db83c9476929e9356d8dbfd35",
+      "source_sha": "fc8d73487a7cdaf03092f619d842bd5abee6113ef1f2448aa6b1622eed5231f6",
+      "reason": "obstacle_collision",
+      "steps": 27,
+      "delivery": null,
+      "contact_boats": [
+        3
+      ]
+    },
+    {
+      "index": 2,
+      "condition": "vehicle_only",
+      "reset_sha256": "7d8c417ecc567f687602438eb501665ec3d59f8db83c9476929e9356d8dbfd35",
+      "source_sha": "fc8d73487a7cdaf03092f619d842bd5abee6113ef1f2448aa6b1622eed5231f6",
+      "reason": "obstacle_collision",
+      "steps": 42,
+      "delivery": null,
+      "contact_boats": [
+        3
+      ]
+    },
+    {
+      "index": 2,
+      "condition": "current_only",
+      "reset_sha256": "7d8c417ecc567f687602438eb501665ec3d59f8db83c9476929e9356d8dbfd35",
+      "source_sha": "fc8d73487a7cdaf03092f619d842bd5abee6113ef1f2448aa6b1622eed5231f6",
+      "reason": "obstacle_collision",
+      "steps": 154,
+      "delivery": null,
+      "contact_boats": [
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "condition": "combined",
+      "reset_sha256": "7d8c417ecc567f687602438eb501665ec3d59f8db83c9476929e9356d8dbfd35",
+      "source_sha": "fc8d73487a7cdaf03092f619d842bd5abee6113ef1f2448aa6b1622eed5231f6",
+      "reason": "success",
+      "steps": 141,
+      "delivery": 122,
+      "contact_boats": []
+    },
+    {
+      "index": 3,
+      "condition": "nominal",
+      "reset_sha256": "24dc356686dfa059905b2211feeb11fb79b1cab56d2c6df893c2c5044adef5c5",
+      "source_sha": "e49586d407a758e3859b1bff31497ab463731454b8bd9d0b24d5d037d98d78e9",
+      "reason": "obstacle_collision",
+      "steps": 284,
+      "delivery": null,
+      "contact_boats": [
+        0
+      ]
+    },
+    {
+      "index": 3,
+      "condition": "vehicle_only",
+      "reset_sha256": "24dc356686dfa059905b2211feeb11fb79b1cab56d2c6df893c2c5044adef5c5",
+      "source_sha": "e49586d407a758e3859b1bff31497ab463731454b8bd9d0b24d5d037d98d78e9",
+      "reason": "obstacle_collision",
+      "steps": 270,
+      "delivery": null,
+      "contact_boats": [
+        2
+      ]
+    },
+    {
+      "index": 3,
+      "condition": "current_only",
+      "reset_sha256": "24dc356686dfa059905b2211feeb11fb79b1cab56d2c6df893c2c5044adef5c5",
+      "source_sha": "e49586d407a758e3859b1bff31497ab463731454b8bd9d0b24d5d037d98d78e9",
+      "reason": "timeout",
+      "steps": 400,
+      "delivery": null,
+      "contact_boats": []
+    },
+    {
+      "index": 3,
+      "condition": "combined",
+      "reset_sha256": "24dc356686dfa059905b2211feeb11fb79b1cab56d2c6df893c2c5044adef5c5",
+      "source_sha": "e49586d407a758e3859b1bff31497ab463731454b8bd9d0b24d5d037d98d78e9",
+      "reason": "timeout",
+      "steps": 400,
+      "delivery": null,
+      "contact_boats": []
+    }
+  ]
+}
